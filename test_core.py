@@ -1,6 +1,7 @@
 """Unit tests for core architecture components (models, config, pipeline, reporter)."""
 
 import io
+import threading
 from ipaddress import IPv4Network
 from unittest.mock import MagicMock
 
@@ -180,6 +181,20 @@ class TestCorePipeline:
 
         assert result.asn_warnings == ["AS1 (A) - error: timeout"]
         assert result.service_results[0].networks == [IPv4Network("1.2.3.0/24")]
+
+    def test_pipeline_resolves_asns_in_parallel_and_keeps_order(self):
+        """ASN запрашиваются одновременно: по одному они не прошли бы барьер. Порядок сетей — из конфига."""
+        barrier = threading.Barrier(2, timeout=5)
+
+        def asn_resolve(asn):
+            barrier.wait()
+            return [IPv4Network(f"{asn}.0.0.0/24")]
+
+        config = AppConfig(services=[ServiceConfig(name="A", asn=[5]), ServiceConfig(name="B", asn=[1])])
+        result = ListBuilderPipeline(asn_resolve=asn_resolve).run(config)
+
+        assert result.asn_warnings == []
+        assert result.collect_all_networks() == [IPv4Network("5.0.0.0/24"), IPv4Network("1.0.0.0/24")]
 
     def test_pipeline_without_domains_skips_dns_and_excluded_networks(self):
         """Без доменов DNS не вызывается и префиксы dns.exclude_asn не запрашиваются."""
