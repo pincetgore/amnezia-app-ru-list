@@ -311,7 +311,6 @@ services:
       - open.ru
       - vtb.ru
       - vtbconnect.ru
-      - vtbinvest.ru
 
   - name: "Альфа-Банк"
     asn:
@@ -946,7 +945,6 @@ services:
       - vprok.ru
       - x5.ru
       - x5club.ru
-      - x5digital.ru
       - x5id.ru
       - x5media.ru
       - x5paket.ru

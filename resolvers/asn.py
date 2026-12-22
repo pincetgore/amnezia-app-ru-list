@@ -8,6 +8,7 @@
 
 import logging
 import re
+import threading
 import time
 from ipaddress import IPv4Network
 
@@ -26,6 +27,7 @@ CIDR_TEXT_RE = re.compile(r">\s*(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\s*<
 
 # Временная метка последнего запроса к API (используется для ограничения скорости)
 _last_request_time = 0.0
+_rate_limit_lock = threading.Lock()
 
 
 def _create_session_with_retries() -> requests.Session:
@@ -70,10 +72,12 @@ _session = _create_session_with_retries()
 def _rate_limit(min_interval: float) -> None:
     """Обеспечивает минимальный интервал между последовательными запросами к API."""
     global _last_request_time
-    elapsed = time.monotonic() - _last_request_time
-    if _last_request_time > 0 and elapsed < min_interval:
-        time.sleep(min_interval - elapsed)
-    _last_request_time = time.monotonic()
+    # Ожидание под блокировкой: потоки стартуют по очереди, а сами запросы идут параллельно.
+    with _rate_limit_lock:
+        elapsed = time.monotonic() - _last_request_time
+        if _last_request_time > 0 and elapsed < min_interval:
+            time.sleep(min_interval - elapsed)
+        _last_request_time = time.monotonic()
 
 
 def is_valid_prefix(net: IPv4Network) -> bool:
@@ -124,7 +128,7 @@ class ASNResolver:
         self,
         session: requests.Session | None = None,
         default_timeout: int = 30,
-        rate_limit_interval: float = 1.0,
+        rate_limit_interval: float = 0.25,
     ) -> None:
         self.session = session if session is not None else _session
         self.default_timeout = default_timeout
@@ -150,7 +154,7 @@ class ASNResolver:
 
     def get_prefixes_he(self, asn: int) -> list[IPv4Network]:
         """Парсит анонсированные IPv4-префиксы с bgp.he.net (резервный источник)."""
-        _rate_limit(self.rate_limit_interval)
+        _rate_limit(1.0)  # Обычный сайт, а не API: не чаще раза в секунду.
         try:
             resp = self.session.get(HE_BGP_URL.format(asn=asn), timeout=self.default_timeout)
             resp.raise_for_status()
