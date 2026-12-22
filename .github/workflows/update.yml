@@ -2,12 +2,17 @@ name: Update IP List and Create Release
 
 on:
   schedule:
-    - cron: '0 4 * * *' # Запуск ежедневно в 04:00 UTC
+    - cron: '17 4 * * *' # Ежедневно в 04:17 UTC: в начале часа GitHub задерживает и пропускает запуски
   workflow_dispatch:    # Позволяет запускать процесс вручную через интерфейс GitHub
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   PYTHONUNBUFFERED: "1"
+
+# Два запуска сразу удаляли бы и создавали один и тот же релиз latest. Начатый не отменяем: релиз уже мог быть удалён.
+concurrency:
+  group: update-release
+  cancel-in-progress: false
 
 jobs:
   update:
