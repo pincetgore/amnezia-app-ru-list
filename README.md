@@ -516,6 +516,7 @@ Google DNS стоит первым, потому что учитывает по�
 | РосДомофон | — | `185.111.219.0/24` | `kck.rosdomofon.com`, `my.rosdomofon.com`, `payment.rosdomofon.com`, `rdba.rosdomofon.com` и др. |
 | kojima.ru | — | — | `kojima.ru` |
 | yclients | — | — | `api.yclients.com`, `assets.yclients.com`, `b1.yclients.com` и др. |
+| Twinby | — | — | `api.twinby.com`, `twinby.ru` |
 
 ## Автообновление
 
