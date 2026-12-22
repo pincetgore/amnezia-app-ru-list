@@ -94,7 +94,6 @@ def test_parse_config_accepts_smallest_values_and_clears_host_bits():
     assert config.dns.max_workers == 1
 
 
-# По 10 ASN и доменов: один сбой — ровно 10%, это ещё предупреждение, а не остановка.
 @pytest.mark.parametrize(
     "content",
     [None, "services: [unclosed", "services:\n  - name: S\n    domain: [a.ru]\n"],
@@ -112,6 +111,7 @@ def test_load_config_exits_with_code_1_on_bad_file(tmp_path: Path, content):
     assert exc_info.value.code == 1
 
 
+# По 10 ASN и доменов: один сбой — ровно 10%, это ещё предупреждение, а не остановка.
 CLI_CONFIG = (
     "services:\n"
     "  - name: TestService\n"
@@ -202,7 +202,7 @@ def test_write_output_replaces_existing_file_sorted(tmp_path: Path):
         str(output_path),
     )
 
-    # Точный текст: ip-list.json лежит в git, смена отступов дала бы шумный диф.
+    # Точный текст: случайная смена формата ip-list.json должна ломать тест.
     assert output_path.read_text(encoding="utf-8") == (
         "[\n"
         '  {\n    "hostname": "10.0.0.0/8",\n    "ip": ""\n  },\n'

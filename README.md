@@ -140,8 +140,8 @@ Google DNS стоит первым, потому что учитывает по�
 | ------ | ------ | ------ |
 | Сбербанк | AS35237, AS42974 и др. | `online.sberbank.ru`, `sber-zvuk.com`, `sber.ru`, `sberbank.com` и др. |
 | Т-Банк | AS205638, AS12686 и др. | `api.t-bank-app.ru`, `api.tinkoff.ru`, `as.t-bank-app.ru`, `cdn.t-bank-app.ru` и др. |
-| ВТБ | AS24823, AS39154 и др. | `invest.vtb.ru`, `online.vtb.ru`, `open.ru`, `vtb-group.ru` и др. |
-| Альфа-Банк | AS15632, AS34838 и др. | `alfa.me`, `alfabank.com`, `alfabank.ru`, `alfadirect.ru` и др. |
+| ВТБ | AS24823, AS39154 и др. | `invest.vtb.ru`, `online.vtb.ru`, `open.ru`, `vtb.ru` и др. |
+| Альфа-Банк | AS15632, AS34838 | `alfa.me`, `alfabank.com`, `alfabank.ru`, `alfadirect.ru` и др. |
 | Газпромбанк | AS35022, AS48033 и др. | `gazprombank.ru`, `gpb.ru` |
 | Россельхозбанк | AS41615 | `online.rshb.ru`, `rshb.ru` |
 | Промсвязьбанк | AS42231, AS42554 и др. | `ib.psbank.ru`, `psb.ru`, `psbank.ru` |
@@ -153,23 +153,23 @@ Google DNS стоит первым, потому что учитывает по�
 | ЮMoney | AS43247 | `yookassa.ru`, `yoomoney.ru` |
 | СБП / НСПК | AS21292, AS41185 и др. | `nspk.ru`, `sbp.nspk.ru` |
 | Wildberries Банк | — | `wb-bank.ru` |
-| МТС Банк | AS51771 | `dbo-dengi.online`, `mtsbank.ru`, `mtsdengi.ru`, `tvoyodbo.online` |
+| МТС Банк | AS51771, AS58100 | `dbo-dengi.online`, `mtsbank.ru`, `mtsdengi.ru`, `tvoyodbo.online` |
 | Ozon банк | AS207986 | `finance.ozon.ru` |
-| Мосбиржа | AS48009 | `moex.com` |
+| Мосбиржа | AS48009, AS35021 | `moex.com` |
 | Яндекс Банк / Яндекс Пэй | — | `bank.yandex.ru`, `pay.yandex.ru` |
 | Точка Банк | — | `api.tochka.com`, `enter.tochka.com`, `tochka.com` |
 | Модульбанк | AS49729 | `modulbank.ru` |
 | Бланк Банк | — | `blank.ru` |
 | Почта Банк | — | `pochtabank.ru` |
 | Банк Санкт-Петербург | AS24913, AS39254 | `bspb.ru` |
-| Уралсиб | AS20872, AS21252 | `uralsib.ru` |
+| Уралсиб | AS20872, AS21252 и др. | `uralsib.ru` |
 | Ак Барс Банк | AS201757 | `akbars.ru` |
 | Банк ДОМ.РФ | AS60343 | `domrfbank.ru` |
 | Ренессанс Банк | AS34802 | `rencredit.ru` |
 | ОТП Банк | AS39688 | `otpbank.ru` |
 | Центр-инвест | AS208177 | `centrinvest.ru` |
-| БКС Мир Инвестиций | AS42558 | `bcs.ru`, `bcsexpress.ru` |
-| Финам | AS43527, AS209351 | `finam.ru` |
+| БКС Мир Инвестиций | AS42558, AS42559 и др. | `bcs.ru`, `bcsexpress.ru` |
+| Финам | AS43527, AS209351 и др. | `finam.ru` |
 | Банки.ру | — | `banki.ru` |
 | Сравни.ру | — | `sravni.ru` |
 | Финуслуги | — | `finuslugi.ru` |
@@ -198,7 +198,7 @@ Google DNS стоит первым, потому что учитывает по�
 
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
-| Wildberries | AS49053, AS57073 и др. | `digital.wildberries.ru`, `seller.wildberries.ru`, `wb.ru`, `wbstatic.net` и др. |
+| Wildberries | AS57073, AS201512 и др. | `digital.wildberries.ru`, `seller.wildberries.ru`, `wb.ru`, `wbstatic.net` и др. |
 | Ozon | AS44386 | `ozon.com`, `ozon.dev`, `ozon.ru`, `ozon.travel` и др. |
 | Авито | AS201012 | `avito.com`, `avito.ru`, `avito.st`, `m.avito.ru` и др. |
 | СберМегаМаркет | — | `megamarket.ru`, `sbermegamarket.ru` |
@@ -290,7 +290,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Звук (Сбер) | — | `zvuk.com` |
 | Матч ТВ | AS48061 | `matchpremier.ru`, `matchtv.ru` |
 | Смотрим / ВГТРК | AS25292 | `russia.tv`, `smotrim.ru`, `vgtrk.ru` |
-| Триколор Кино и ТВ | AS56846 | `kino.tricolor.ru`, `kino.tricolor.tv`, `tricolor.ru`, `tricolor.tv` |
+| Триколор Кино и ТВ | AS56846, AS209339 и др. | `kino.tricolor.ru`, `kino.tricolor.tv`, `tricolor.ru`, `tricolor.tv` |
 | Амедиатека (Amediateka) | — | `api.amediateka.tech`, `www.amediateka.ru` |
 | НТВ | — | `ntv.ru` |
 | Платформа | — | `plvideo.ru` |
@@ -304,7 +304,7 @@ Google DNS стоит первым, потому что учитывает по�
 | РИА Новости | AS44479, AS57352 | `1prime.ru`, `ria.ru`, `rossiyasegodnya.com` |
 | Коммерсантъ | AS41619 | `kommersant.ru` |
 | Ведомости | — | `vedomosti.ru` |
-| Рамблер (Lenta, Gazeta, Чемпионат) | AS24638 | `championat.com`, `gazeta.ru`, `lenta.ru`, `rambler.ru` |
+| Рамблер (Lenta, Gazeta, Чемпионат) | AS24638, AS42481 и др. | `championat.com`, `gazeta.ru`, `lenta.ru`, `rambler.ru` |
 | Пикабу | — | `cs.pikabu.ru`, `pikabu.ru` |
 | ИД Комитет (VC.ru, DTF) | — | `cmtt.ru`, `dtf.ru`, `vc.ru` |
 
@@ -321,14 +321,14 @@ Google DNS стоит первым, потому что учитывает по�
 
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
-| Правительство и Президент РФ (RSNet) | AS8291, AS43797 | `council.gov.ru`, `duma.gov.ru`, `government.ru`, `kremlin.ru` |
-| Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны) | AS61280, AS62422 | `edu.gov.ru`, `www.edu.ru`, `fas.gov.ru`, `mil.ru` и др. |
+| Правительство и Президент РФ (RSNet) | AS8291, AS43797 и др. | `council.gov.ru`, `duma.gov.ru`, `government.ru`, `kremlin.ru` |
+| Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны) | AS61280, AS62422 и др. | `edu.gov.ru`, `www.edu.ru`, `fas.gov.ru`, `mil.ru` и др. |
 | ЦИК РФ (Выборы) | — | `cikrf.ru`, `izbirkom.ru` |
 | Госуслуги | AS196747 | `esia.gosuslugi.ru`, `gosuslugi.ru`, `gu-st.ru`, `lk.gosuslugi.ru` и др. |
 | ФНС / Налоговая | — | `ebs.ru`, `goskey.ru`, `gov.ru`, `lkfl2.nalog.ru` и др. |
-| СФР / Социальный фонд России | AS199922 | `pfr.gov.ru`, `sfr.gov.ru` |
+| СФР / Социальный фонд России | AS199922, AS34851 | `pfr.gov.ru`, `sfr.gov.ru` |
 | Мос.ру | AS8901, AS62268 и др. | `mos.ru`, `mosreg.ru`, `my.mos.ru`, `uslugi.mos.ru` |
-| ЦБ РФ | AS8904 | `cbr.ru`, `finmarket.ru` |
+| ЦБ РФ | AS8904, AS209084 | `cbr.ru`, `finmarket.ru` |
 | Почта России | AS49002 | `mobileapp.russianpost.ru`, `pochta.ru`, `tracking.pochta.ru` |
 | Честный знак | AS56565 | `xn--80ajghhoc2aj1c8b.xn--p1ai` |
 | Суды и правосудие (ГАС Правосудие, Мой Арбитр, Мосгорсуд) | — | `arbitr.ru`, `ej.sudrf.ru`, `kad.arbitr.ru`, `mos-gorsud.ru` и др. |
@@ -352,7 +352,7 @@ Google DNS стоит первым, потому что учитывает по�
 | РЖД | AS20702 | `cargo.rzd.ru`, `pass.rzd.ru`, `rzd-bonus.ru`, `rzd.ru` и др. |
 | Аэрофлот | AS21231 | `aeroflot.ru`, `api.aeroflot.ru` |
 | S7 Airlines | AS198716, AS198817 и др. | `s7.ru` |
-| Победа | AS203627 | `pobeda.aero` |
+| Победа | AS203627 | `flypobeda.ru`, `pobeda.aero`, `ticket.flypobeda.ru`, `www.flypobeda.ru` |
 | Уральские авиалинии | — | `uralairlines.ru` |
 | Aviasales | — | `aviasales.com`, `aviasales.ru` |
 | Tutu.ru | — | `tutu.ru` |
@@ -375,7 +375,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Whoosh | — | `api.whoosh.bike`, `whoosh.bike` |
 | Юрент | — | `api.urent.ru`, `urent.city`, `urent.ru` |
 | Лукойл (АЗС / Ликард) | AS57645, AS60065 | `auto.lukoil.ru`, `licard.ru`, `lukoil.ru` |
-| Газпромнефть (АЗС / ОПТИ 24) | AS202070 | `gazprom-neft.ru`, `gpnbonus.ru`, `opti-24.com`, `opti-24.ru` |
+| Газпромнефть (АЗС / ОПТИ 24) | AS202070, AS39853 и др. | `gazprom-neft.ru`, `gpnbonus.ru`, `opti-24.com`, `opti-24.ru` |
 | Роснефть (Семейная команда) | AS41706, AS39911 | `komandacard.ru`, `rn-card.ru`, `rosneft.ru` |
 | Татнефть | AS50164, AS203972 | `club.tatneft.ru`, `tatneft.ru` |
 | Utair | AS198877 | `utair.ru` |
@@ -419,7 +419,7 @@ Google DNS стоит первым, потому что учитывает по�
 
 | Сервис | ASN | IP-диапазоны | Домены |
 | ------ | ------ | ------ | ------ |
-| 2ГИС | AS197482 | `91.236.48.0/22`, `91.221.198.0/23`, `91.236.49.0/24` и др. | `2gis.com`, `2gis.dev`, `2gis.ru`, `api.2gis.ru` и др. |
+| 2ГИС | AS197482 | `91.236.48.0/22`, `91.221.198.0/23` | `2gis.com`, `2gis.dev`, `2gis.ru`, `api.2gis.ru` и др. |
 
 ### Образование и школы
 
@@ -494,7 +494,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Timeweb | AS51789 | `timeweb.cloud` |
 | Ngenix.net | AS34879, AS204878 | `ngenix.net` |
 | ServicePipe (Додо Пицца, Дринкит и др.) | AS201706 | — |
-| HLL (Ароматный мир и др.) | AS51115 | — |
+| HLL (Ароматный мир и др.) | AS51115, AS197068 | — |
 | Gitverse | — | `gitverse.ru` |
 | GitFlic | — | `gitflic.ru` |
 | Beget | — | `beget.com`, `beget.ru` |
@@ -510,7 +510,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Сервис | ASN | IP-диапазоны | Домены |
 | ------ | ------ | ------ | ------ |
 | Литрес | AS61306 | — | `litres.ru` |
-| Kaspersky | — | — | `kaspersky.com`, `kaspersky.ru` |
+| Kaspersky | AS209030 | — | `kaspersky.com`, `kaspersky.ru` |
 | Dreamehome | — | — | `ru.dreametech.com`, `ru.iot.dreame.tech`, `smarthome.dreame.tech` |
 | Мой умный дом (Уфанет) | — | — | `dom.ufanet.ru`, `secretapi.ufanet.ru`, `ufanet.ru`, `ufanetgroup.com` |
 | РосДомофон | — | `185.111.219.0/24` | `kck.rosdomofon.com`, `my.rosdomofon.com`, `payment.rosdomofon.com`, `rdba.rosdomofon.com` и др. |
@@ -520,12 +520,12 @@ Google DNS стоит первым, потому что учитывает по�
 
 ## Автообновление
 
-GitHub Actions workflow запускается **ежедневно в 04:00 UTC** и автоматически:
+GitHub Actions workflow запускается **ежедневно в 04:17 UTC** (GitHub может задержать запуск) и автоматически:
 1. Прогоняет тесты (`pytest`), включая проверки конфигурации, защиту от дефолтного маршрута (`0.0.0.0/0`), unit-тесты ASN/DNS-резолверов с мокированием API и IDN-нормализацию. Те же тесты запускаются при каждом push и pull request (workflow `Tests`).
 2. Запрашивает актуальные данные из RIPE API (с автоматическим retry и exponential backoff) и многопоточно резолвит DNS.
 3. Генерирует `ip-list.json` (для Amnezia) и `cidrs.txt` (простой список) с подробной статистикой.
 4. Выводит список проблемных доменов, которые не удалось зарезолвить.
-5. Создаёт/обновляет релиз и загружает в него сгенерированные файлы (бесшовно, без downtime). Если не ответило больше 10% ASN или доменов (например, лёг RIPE API или DNS), список не публикуется и в релизе остаётся предыдущая рабочая версия.
+5. Пересоздаёт релиз со сгенерированными файлами: несколько секунд ссылки на них отдают 404. Если не ответило больше 10% ASN или доменов (например, лёг RIPE API или DNS), список не публикуется и в релизе остаётся предыдущая рабочая версия.
 
 ## Тесты
 
@@ -657,10 +657,10 @@ python main.py
 Результат будет файл `ip-list.json`, который находится в текущей директории.
 
 Все зависимости зафиксированы в `requirements.txt` для гарантии совместимости:
-- `requests==2.34.2` — HTTP-клиент с поддержкой retry логики
-- `dnspython==2.9.0` — DNS-резолвер
-- `pyyaml==6.0.3` — парсер YAML-конфигов
-- `pytest==9.1.1` — фреймворк для тестирования
+- `requests` — HTTP-клиент с поддержкой retry логики
+- `dnspython` — DNS-резолвер
+- `pyyaml` — парсер YAML-конфигов
+- `pytest` — фреймворк для тестирования
 
 ## Добавление нового сервиса
 

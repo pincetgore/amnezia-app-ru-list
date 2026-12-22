@@ -309,7 +309,6 @@ services:
       - invest.vtb.ru
       - online.vtb.ru
       - open.ru
-      - vtb-group.ru
       - vtb.ru
       - vtbconnect.ru
       - vtbinvest.ru
@@ -1467,7 +1466,6 @@ services:
       - mosenergosbyt.ru
       - mosobleirc.ru
       - mosoblgaz.ru
-      - pay-service.ru
       - pesc.ru
 
   - name: "Региональные Госуслуги (СПб)"
@@ -1548,7 +1546,10 @@ services:
     asn:
       - 203627
     domains:
+      - flypobeda.ru
       - pobeda.aero
+      - ticket.flypobeda.ru
+      - www.flypobeda.ru
 
   - name: "Уральские авиалинии"
     asn: []
@@ -2206,7 +2207,6 @@ services:
     asn:
       - 51115
       - 197068
-      - 219306
     domains: []
 
   - name: "Gitverse"
