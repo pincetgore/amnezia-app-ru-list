@@ -938,14 +938,17 @@ services:
       - 44704
     domains:
       - 5ka.ru
+      - cdn.myapelsincard.ru
       - chizhik.club
       - chizhik.ru
       - myapelsin.ru
+      - myapelsincard.ru
       - perekrestok.ru
       - vprok.ru
       - x5.ru
       - x5club.ru
       - x5digital.ru
+      - x5id.ru
       - x5media.ru
       - x5paket.ru
       - x5transport.ru
@@ -2347,3 +2350,9 @@ services:
       - assets.yclients.com
       - b1.yclients.com
       - yclients.com
+
+  - name: "Twinby"
+    asn: []
+    domains:
+      - api.twinby.com
+      - twinby.ru
