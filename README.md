@@ -138,7 +138,7 @@ Google DNS стоит первым, потому что учитывает по�
 
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
-| Сбербанк | AS35237, AS42974 и др. | `online.sberbank.ru`, `sber-zvuk.com`, `sber.ru`, `sberbank.com` и др. |
+| Сбербанк | AS35237, AS42974 и др. | `3dsec.sberbank.ru`, `online.sberbank.ru`, `sber-zvuk.com`, `sber.ru` и др. |
 | Т-Банк | AS205638, AS12686 и др. | `api.t-bank-app.ru`, `api.tinkoff.ru`, `as.t-bank-app.ru`, `cdn.t-bank-app.ru` и др. |
 | ВТБ | AS24823, AS39154 и др. | `invest.vtb.ru`, `online.vtb.ru`, `open.ru`, `vtb.ru` и др. |
 | Альфа-Банк | AS15632, AS34838 | `alfa.me`, `alfabank.com`, `alfabank.ru`, `alfadirect.ru` и др. |
@@ -151,7 +151,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Росбанк | — | `rosbank.ru` |
 | Банк Россия | AS50640, AS196796 и др. | `abr.ru` |
 | ЮMoney | AS43247 | `yookassa.ru`, `yoomoney.ru` |
-| СБП / НСПК | AS21292, AS41185 и др. | `nspk.ru`, `sbp.nspk.ru` |
+| СБП / НСПК | AS21292, AS41185 и др. | `nspk.ru`, `qr.nspk.ru`, `sbp.nspk.ru`, `sub.nspk.ru` |
 | Wildberries Банк | — | `wb-bank.ru` |
 | МТС Банк | AS51771, AS58100 | `dbo-dengi.online`, `mtsbank.ru`, `mtsdengi.ru`, `tvoyodbo.online` |
 | Ozon банк | AS207986 | `finance.ozon.ru` |
@@ -177,10 +177,18 @@ Google DNS стоит первым, потому что учитывает по�
 | Цифра Банк (Freedom Finance) | AS58341 | `cifra-bank.ru`, `cifrabank.ru` |
 | РНКБ (Группа ВТБ) | — | `rncb.ru` |
 | Банк Синара / Делобанк | AS50141 | `delo.ru`, `sinara.ru` |
-| Русский Стандарт | — | `rsb.ru` |
+| Русский Стандарт | — | `online.rsb.ru`, `rsb.ru` |
 | Экспобанк | — | `expobank.ru` |
 | Локо-Банк | AS51811 | `lockobank.ru` |
 | ЮниКредит Банк | AS51721 | `unicredit.ru` |
+| Авангард | AS35469 | `avangard.ru` |
+| Новикомбанк | AS43526 | `novikom.ru` |
+| Примсоцбанк | AS208631 | `pskb.com` |
+| Челябинвестбанк | AS34291 | `chelinvest.ru` |
+| Челиндбанк | AS58231 | `chelindbank.ru` |
+| УБРиР | — | `ubrr.ru` |
+| Банк Зенит | — | `zenit.ru` |
+| ВБРР | — | `vbrr.ru` |
 
 ### Телеком и связь
 
@@ -189,8 +197,8 @@ Google DNS стоит первым, потому что учитывает по�
 | МТС | — | `api.mts.ru`, `id.mts.ru`, `login.mts.ru`, `mts.ru` и др. |
 | МегаФон | — | `api.megafon.ru`, `id.megafon.ru`, `lk.megafon.ru`, `megafon.ru` и др. |
 | Билайн | — | `api.beeline.ru`, `beeline.ru`, `id.beeline.ru`, `lk.beeline.ru` и др. |
-| Теле2 | — | `b2c-digest.ru`, `my.tele2.ru`, `t2.ru`, `tele2.ru` |
-| Ростелеком | — | `lk.rt.ru`, `rostelecom.ru`, `rt.ru` |
+| Теле2 | — | `b2c-digest.ru`, `login.t2.ru`, `my.tele2.ru`, `t2.ru` и др. |
+| Ростелеком | — | `b2c.passport.rt.ru`, `camera.rt.ru`, `key.rt.ru`, `lk.rt.ru` и др. |
 | Дом.ру | — | `domru.ru`, `ertelecom.ru`, `lk.domru.ru` |
 | Виртуальные мобильные операторы (Т-Мобайл, СберМобайл, ВТБ Мобайл, ГПБ Мобайл) | AS202498 | `gpbmobile.ru`, `sbermobile.ru`, `vtbmobile.ru` |
 
@@ -322,38 +330,40 @@ Google DNS стоит первым, потому что учитывает по�
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
 | Правительство и Президент РФ (RSNet) | AS8291, AS43797 и др. | `council.gov.ru`, `duma.gov.ru`, `government.ru`, `kremlin.ru` |
-| Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны) | AS61280, AS62422 и др. | `edu.gov.ru`, `www.edu.ru`, `fas.gov.ru`, `mil.ru` и др. |
+| Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны, МИД, МЧС, Минздрав) | AS61280, AS62422 и др. | `edu.gov.ru`, `mchs.gov.ru`, `mid.ru`, `minzdrav.gov.ru` и др. |
 | ЦИК РФ (Выборы) | — | `cikrf.ru`, `izbirkom.ru` |
 | Госуслуги | AS196747 | `esia.gosuslugi.ru`, `gosuslugi.ru`, `gu-st.ru`, `lk.gosuslugi.ru` и др. |
-| ФНС / Налоговая | — | `ebs.ru`, `goskey.ru`, `gov.ru`, `lkfl2.nalog.ru` и др. |
+| ФНС / Налоговая | — | `ebs.ru`, `egrul.nalog.ru`, `goskey.ru`, `gov.ru` и др. |
 | СФР / Социальный фонд России | AS199922, AS34851 | `pfr.gov.ru`, `sfr.gov.ru` |
 | Мос.ру | AS8901, AS62268 и др. | `mos.ru`, `mosreg.ru`, `my.mos.ru`, `uslugi.mos.ru` |
 | ЦБ РФ | AS8904, AS209084 | `cbr.ru`, `finmarket.ru` |
-| Почта России | AS49002 | `mobileapp.russianpost.ru`, `pochta.ru`, `tracking.pochta.ru` |
+| Почта России | AS49002 | `mobileapp.russianpost.ru`, `otpravka.pochta.ru`, `passport.pochta.ru`, `pochta.ru` и др. |
 | Честный знак | AS56565 | `xn--80ajghhoc2aj1c8b.xn--p1ai` |
 | Суды и правосудие (ГАС Правосудие, Мой Арбитр, Мосгорсуд) | — | `arbitr.ru`, `ej.sudrf.ru`, `kad.arbitr.ru`, `mos-gorsud.ru` и др. |
 | ФССП (Судебные приставы) | — | `fssp.gov.ru`, `fssprus.ru` |
 | Росреестр | — | `lk.rosreestr.ru`, `nspd.gov.ru`, `pkk.rosreestr.ru`, `rosreestr.gov.ru` и др. |
 | ГИБДД / Госавтоинспекция | — | `gibdd.ru`, `xn--80aebkobnwfcnsfk1e0h.xn--p1ai`, `xn--90adear.xn--p1ai` |
 | ФНП / Нотариат | AS198062 | `notariat.ru`, `reestr-dover.ru` |
-| ГИС ЖКХ и коммунальные услуги | AS62358, AS44048 | `dom.gosuslugi.ru`, `eirc.spb.ru`, `kvartplata.ru`, `my.mosenergosbyt.ru` и др. |
-| Региональные Госуслуги (СПб) | AS203725 | `gu.spb.ru` |
+| ГИС ЖКХ и коммунальные услуги | AS62358, AS44048 | `dom.gosuslugi.ru`, `eirc.spb.ru`, `esplus.ru`, `kvartplata.ru` и др. |
+| Региональные Госуслуги (СПб, Татарстан) | AS203725 | `gu.spb.ru`, `uslugi.tatarstan.ru` |
 | ФТС (Таможенная служба) | — | `customs.gov.ru` |
 | МВД РФ | — | `mvd.ru` |
-| Федеральное казначейство | — | `roskazna.gov.ru` |
+| Федеральное казначейство | — | `budget.gov.ru`, `bus.gov.ru`, `roskazna.gov.ru` |
 | Федресурс и Банкротства (ЕФРСБ) | AS51309 | `bankrot.fedresurs.ru`, `fedresurs.ru` |
-| Электронные торговые площадки (Госзакупки) | AS59673, AS203203 | `roseltorg.ru`, `rts-tender.ru`, `sberbank-ast.ru`, `zakupki.gov.ru` |
+| Электронные торговые площадки (Госзакупки) | AS59673, AS203203 | `roseltorg.ru`, `rts-tender.ru`, `sberbank-ast.ru`, `torgi.gov.ru` и др. |
 | Правовые справочные системы (Консультант / Гарант) | AS44014, AS8441 | `consultant.ru`, `garant.ru` |
+| Меркурий / ВетИС (Россельхознадзор) | AS60518 | `mercury.vetrf.ru`, `vetrf.ru` |
+| ЕГАИС | — | `egais.ru` |
 
 ### Транспорт, авто и каршеринг
 
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
-| РЖД | AS20702 | `cargo.rzd.ru`, `pass.rzd.ru`, `rzd-bonus.ru`, `rzd.ru` и др. |
+| РЖД | AS20702 | `cargo.rzd.ru`, `ekmp-a-51.rzd.ru`, `pass.rzd.ru`, `rzd-bonus.ru` и др. |
 | Аэрофлот | AS21231 | `aeroflot.ru`, `api.aeroflot.ru` |
 | S7 Airlines | AS198716, AS198817 и др. | `s7.ru` |
 | Победа | AS203627 | `flypobeda.ru`, `pobeda.aero`, `ticket.flypobeda.ru`, `www.flypobeda.ru` |
-| Уральские авиалинии | — | `uralairlines.ru` |
+| Уральские авиалинии | — | `book.uralairlines.ru`, `uralairlines.ru` |
 | Aviasales | — | `aviasales.com`, `aviasales.ru` |
 | Tutu.ru | — | `tutu.ru` |
 | Островок | — | `api.ostrovok.ru`, `ostrovok.ru` |
@@ -383,6 +393,8 @@ Google DNS стоит первым, потому что учитывает по�
 | Red Wings | — | `flyredwings.com` |
 | Nordwind Airlines | — | `nordwindairlines.ru` |
 | Авиакомпания «Россия» | AS59722 | `rossiya-airlines.com` |
+| Региональные авиакомпании (NordStar, Ямал, Аврора, Северсталь) | — | `flyaurora.ru`, `nordstar.ru`, `severstal-avia.ru`, `yamal.aero` |
+| Аэропорты (Внуково, Домодедово, Жуковский) | — | `dme.ru`, `vnukovo.ru`, `zia.aero` |
 | Автозапчасти и автотовары (Exist, Автодок, Emex, ЕвроАвто, Колеса Даром) | AS204159 | `autodoc.ru`, `emex.ru`, `euroauto.ru`, `exist.ru`, `kolesa-darom.ru` |
 | Сети АЗС (Teboil, Нефтьмагистраль) | — | `neftm.ru`, `teboil.ru` |
 | Отели, бронирование и туры (Слетать.ру, Броневик) | — | `bronevik.com`, `sletat.ru` |
@@ -414,6 +426,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Хабр | AS204671 | `career.habr.com`, `habr.com` |
 | Профи.ру | AS60580 | `profi.ru` |
 | ЭДО и Бизнес (Контур, СБИС, 1С) | AS49675, AS39864 и др. | `1c.ru`, `b2b-center.ru`, `cryptopro.ru`, `diadoc.ru` и др. |
+| Кассы и ОФД (Эвотор, Платформа ОФД, Такском) | AS206955, AS58097 | `evotor.ru`, `platformaofd.ru`, `taxcom.ru` |
 
 ### Карты и навигация
 
@@ -431,6 +444,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Нетология | — | `netology.ru` |
 | Skyeng | — | `skyeng.ru`, `student.skyeng.ru` |
 | МЭШ (Московская электронная школа) | — | `dnevnik.mos.ru`, `school.mos.ru`, `uchebnik.mos.ru` |
+| Государственные школьные платформы (РЭШ, Моя школа, Электронное образование РТ) | — | `edu.tatar.ru`, `myschool.edu.ru`, `resh.edu.ru` |
 | Дневник.ру | AS199866 | `dnevnik.ru` |
 | Сферум | — | `sferum.ru` |
 | Учи.ру | — | `uchi.ru` |

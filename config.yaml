@@ -260,6 +260,7 @@ services:
       - 211631
       - 56537
     domains:
+      - 3dsec.sberbank.ru
       - online.sberbank.ru
       - sber-zvuk.com
       - sber.ru
@@ -268,6 +269,7 @@ services:
       - sbercloud.ru
       - sberdevices.ru
       - sbermarket.ru
+      - securepayments.sberbank.ru
       - spasibosberbank.ru
 
   - name: "Т-Банк"
@@ -324,6 +326,7 @@ services:
       - alfastrahovanie.ru
       - click.alfabank.ru
       - link.alfabank.ru
+      - payment.alfabank.ru
 
   - name: "Газпромбанк"
     asn:
@@ -406,7 +409,9 @@ services:
       - 60967
     domains:
       - nspk.ru
+      - qr.nspk.ru
       - sbp.nspk.ru
+      - sub.nspk.ru
 
   - name: "Wildberries Банк"
     asn: []
@@ -578,6 +583,7 @@ services:
   - name: "Русский Стандарт"
     asn: []
     domains:
+      - online.rsb.ru
       - rsb.ru
 
   - name: "Экспобанк"
@@ -596,6 +602,51 @@ services:
       - 51721
     domains:
       - unicredit.ru
+
+  - name: "Авангард"
+    asn:
+      - 35469
+    domains:
+      - avangard.ru
+
+  - name: "Новикомбанк"
+    asn:
+      - 43526
+    domains:
+      - novikom.ru
+
+  - name: "Примсоцбанк"
+    asn:
+      - 208631
+    domains:
+      - pskb.com
+
+  - name: "Челябинвестбанк"
+    asn:
+      - 34291
+    domains:
+      - chelinvest.ru
+
+  - name: "Челиндбанк"
+    asn:
+      - 58231
+    domains:
+      - chelindbank.ru
+
+  - name: "УБРиР"
+    asn: []
+    domains:
+      - ubrr.ru
+
+  - name: "Банк Зенит"
+    asn: []
+    domains:
+      - zenit.ru
+
+  - name: "ВБРР"
+    asn: []
+    domains:
+      - vbrr.ru
 
   # ============================================================
   # ТЕЛЕКОМ И СВЯЗЬ
@@ -621,6 +672,7 @@ services:
       - megafon.ru
       - megafonpro.ru
       - mgfn.ru
+      - moscow.megafon.ru
       - scartel.ru
       - yota.ru
       - yotagamer.ru
@@ -639,6 +691,7 @@ services:
     asn: []
     domains:
       - b2c-digest.ru
+      - login.t2.ru
       - my.tele2.ru
       - t2.ru
       - tele2.ru
@@ -646,7 +699,12 @@ services:
   - name: "Ростелеком"
     asn: []
     domains:
+      - b2c.passport.rt.ru
+      - camera.rt.ru
+      - key.rt.ru
       - lk.rt.ru
+      - msk.rt.ru
+      - passport.rt.ru
       - rostelecom.ru
       - rt.ru
 
@@ -1330,13 +1388,16 @@ services:
       - government.ru
       - kremlin.ru
 
-  - name: "Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны)"
+  - name: "Федеральные ведомства (РКН, Роспотребнадзор, ФАС, Минобороны, МИД, МЧС, Минздрав)"
     asn:
       - 61280
       - 62422
       - 213853
     domains:
       - edu.gov.ru
+      - mchs.gov.ru
+      - mid.ru
+      - minzdrav.gov.ru
       - www.edu.ru
       - fas.gov.ru
       - mil.ru
@@ -1363,14 +1424,19 @@ services:
     asn: []
     domains:
       - ebs.ru
+      - egrul.nalog.ru
       - goskey.ru
       - gov.ru
       - lkfl2.nalog.ru
+      - lkio.nalog.ru
       - lkip2.nalog.ru
       - lknpd.nalog.ru
       - lkul.nalog.ru
       - nalog.gov.ru
       - nalog.ru
+      - pb.nalog.ru
+      - service.nalog.ru
+      - statusnpd.nalog.ru
 
   - name: "СФР / Социальный фонд России"
     asn:
@@ -1404,6 +1470,8 @@ services:
       - 49002
     domains:
       - mobileapp.russianpost.ru
+      - otpravka.pochta.ru
+      - passport.pochta.ru
       - pochta.ru
       - tracking.pochta.ru
 
@@ -1458,19 +1526,24 @@ services:
     domains:
       - dom.gosuslugi.ru
       - eirc.spb.ru
+      - esplus.ru
       - kvartplata.ru
+      - mosvodokanal.ru
       - my.mosenergosbyt.ru
       - lkk.mosoblgaz.ru
       - mosenergosbyt.ru
       - mosobleirc.ru
       - mosoblgaz.ru
       - pesc.ru
+      - rosseti.ru
+      - tns-e.ru
 
-  - name: "Региональные Госуслуги (СПб)"
+  - name: "Региональные Госуслуги (СПб, Татарстан)"
     asn:
       - 203725
     domains:
       - gu.spb.ru
+      - uslugi.tatarstan.ru
 
   - name: "ФТС (Таможенная служба)"
     asn: []
@@ -1485,6 +1558,8 @@ services:
   - name: "Федеральное казначейство"
     asn: []
     domains:
+      - budget.gov.ru
+      - bus.gov.ru
       - roskazna.gov.ru
 
   - name: "Федресурс и Банкротства (ЕФРСБ)"
@@ -1502,6 +1577,7 @@ services:
       - roseltorg.ru
       - rts-tender.ru
       - sberbank-ast.ru
+      - torgi.gov.ru
       - zakupki.gov.ru
 
   - name: "Правовые справочные системы (Консультант / Гарант)"
@@ -1512,6 +1588,18 @@ services:
       - consultant.ru
       - garant.ru
 
+  - name: "Меркурий / ВетИС (Россельхознадзор)"
+    asn:
+      - 60518
+    domains:
+      - mercury.vetrf.ru
+      - vetrf.ru
+
+  - name: "ЕГАИС"
+    asn: []
+    domains:
+      - egais.ru
+
   # ============================================================
   # ТРАНСПОРТ, АВТО И КАРШЕРИНГ
   # ============================================================
@@ -1520,6 +1608,7 @@ services:
       - 20702
     domains:
       - cargo.rzd.ru
+      - ekmp-a-51.rzd.ru
       - pass.rzd.ru
       - rzd-bonus.ru
       - rzd.ru
@@ -1552,6 +1641,7 @@ services:
   - name: "Уральские авиалинии"
     asn: []
     domains:
+      - book.uralairlines.ru
       - uralairlines.ru
 
   - name: "Aviasales"
@@ -1735,6 +1825,21 @@ services:
     domains:
       - rossiya-airlines.com
 
+  - name: "Региональные авиакомпании (NordStar, Ямал, Аврора, Северсталь)"
+    asn: []
+    domains:
+      - flyaurora.ru
+      - nordstar.ru
+      - severstal-avia.ru
+      - yamal.aero
+
+  - name: "Аэропорты (Внуково, Домодедово, Жуковский)"
+    asn: []
+    domains:
+      - dme.ru
+      - vnukovo.ru
+      - zia.aero
+
   - name: "Автозапчасти и автотовары (Exist, Автодок, Emex, ЕвроАвто, Колеса Даром)"
     asn:
       - 204159
@@ -1857,9 +1962,20 @@ services:
       - cryptopro.ru
       - diadoc.ru
       - kontur.ru
+      - online.saby.ru
+      - online.sbis.ru
       - saby.ru
       - sbis.ru
       - tensor.ru
+
+  - name: "Кассы и ОФД (Эвотор, Платформа ОФД, Такском)"
+    asn:
+      - 206955
+      - 58097
+    domains:
+      - evotor.ru
+      - platformaofd.ru
+      - taxcom.ru
 
   # ============================================================
   # КАРТЫ И НАВИГАЦИЯ
@@ -1915,6 +2031,13 @@ services:
       - dnevnik.mos.ru
       - school.mos.ru
       - uchebnik.mos.ru
+
+  - name: "Государственные школьные платформы (РЭШ, Моя школа, Электронное образование РТ)"
+    asn: []
+    domains:
+      - edu.tatar.ru
+      - myschool.edu.ru
+      - resh.edu.ru
 
   - name: "Дневник.ру"
     asn:
