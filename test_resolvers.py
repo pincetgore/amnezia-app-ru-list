@@ -10,6 +10,7 @@ Unit-тесты для resolvers (ASN и DNS) с использованием м
 
 from ipaddress import IPv4Network
 from types import SimpleNamespace
+from typing import cast
 from unittest.mock import MagicMock, patch
 
 import dns.exception
@@ -18,7 +19,7 @@ import pytest
 
 import resolvers.asn as asn_module
 from core.models import DEFAULT_NAMESERVERS
-from resolvers.asn import ASNResolver, _rate_limit, is_valid_prefix, resolve_asn
+from resolvers.asn import MAX_RIPE_FAILURES, ASNResolver, _rate_limit, is_valid_prefix, resolve_asn
 from resolvers.dns import ECS_CLIENT_SUBNET, DNSResolver, _resolve_single_domain
 
 
@@ -72,7 +73,7 @@ class TestASNResolver:
         resolver = _resolver(mock_response)
         result = resolver.get_prefixes_ripe(12389)
 
-        resolver.session.get.assert_called_once_with(
+        cast(MagicMock, resolver.session.get).assert_called_once_with(
             "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS12389", timeout=30
         )
         assert result is not None
@@ -144,7 +145,9 @@ class TestASNResolver:
         resolver = _resolver(mock_response)
         result = resolver.get_prefixes_he(12389)
 
-        resolver.session.get.assert_called_once_with("https://bgp.he.net/AS12389#_prefixes4", timeout=30)
+        cast(MagicMock, resolver.session.get).assert_called_once_with(
+            "https://bgp.he.net/AS12389#_prefixes4", timeout=30
+        )
         assert len(result) == 2
         assert IPv4Network("1.2.3.0/24") in result
         assert IPv4Network("4.5.6.0/24") in result
@@ -232,6 +235,35 @@ class TestASNResolver:
 
             assert result == []
             mock_he_func.assert_not_called()
+
+    def test_resolve_stops_asking_ripe_after_repeated_failures(self):
+        """RIPE лежит: после MAX_RIPE_FAILURES сбоев подряд остальные ASN идут сразу на bgp.he.net."""
+        nets = [IPv4Network("4.5.6.0/24")]
+        resolver = ASNResolver(session=MagicMock())
+
+        with (
+            patch.object(resolver, "get_prefixes_ripe", return_value=None) as ripe,
+            patch.object(resolver, "get_prefixes_he", return_value=nets) as he,
+        ):
+            results = [resolver.resolve(asn) for asn in range(1, MAX_RIPE_FAILURES + 4)]
+
+        assert ripe.call_count == MAX_RIPE_FAILURES
+        assert he.call_count == MAX_RIPE_FAILURES + 3
+        assert results == [nets] * (MAX_RIPE_FAILURES + 3)
+
+    def test_resolve_keeps_ripe_when_failures_are_not_consecutive(self):
+        """Успешный ответ RIPE сбрасывает счётчик, даже если ASN ничего не анонсирует."""
+        answers = ([None] * (MAX_RIPE_FAILURES - 1) + [[]]) * 2
+        resolver = ASNResolver(session=MagicMock())
+
+        with (
+            patch.object(resolver, "get_prefixes_ripe", side_effect=answers) as ripe,
+            patch.object(resolver, "get_prefixes_he", return_value=[]),
+        ):
+            for asn in range(1, len(answers) + 1):
+                resolver.resolve(asn)
+
+        assert ripe.call_count == len(answers)
 
 
 class TestDNSResolver:
@@ -330,7 +362,7 @@ class TestDNSResolver:
         assert resolver.timeout == 2.0
         assert resolver.lifetime == 4.0
         assert resolver.edns == 0
-        assert [o.to_text() for o in resolver.ednsoptions] == [f"ECS {ECS_CLIENT_SUBNET}/24 scope/0"]
+        assert [o.to_text() for o in resolver.ednsoptions or []] == [f"ECS {ECS_CLIENT_SUBNET}/24 scope/0"]
 
     def test_resolve_deduplicates_and_maps_each_domain(self):
         """Повторяющиеся домены резолвятся один раз; результат — словарь по доменам."""

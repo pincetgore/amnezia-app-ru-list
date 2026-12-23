@@ -4,6 +4,8 @@ config.yaml is parsed once, here: everything past parse_config gets typed, check
 """
 
 import logging
+import math
+import re
 import sys
 from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
@@ -26,6 +28,9 @@ ALLOWED_ROOT_KEYS: frozenset[str] = frozenset({"services", "dns"})
 ALLOWED_DNS_KEYS: frozenset[str] = frozenset({"nameservers", "timeout", "max_workers", "exclude_asn"})
 ALLOWED_SERVICE_KEYS: frozenset[str] = frozenset({"name", "asn", "domains", "ip_ranges"})
 
+# Имя в punycode: минимум две метки через точку, без портов, пробелов и пустых меток.
+HOSTNAME_RE = re.compile(r"(?:[a-z0-9_-]{1,63}\.)+[a-z0-9-]{2,63}", re.IGNORECASE)
+
 
 def _is_positive_int(value: Any) -> bool:
     """ASN and worker counts: a positive int; bool is an int subclass in Python, so it is rejected explicitly."""
@@ -43,21 +48,31 @@ def _list_field(raw: dict[str, Any], field: str, where: str) -> list[Any]:
 
 
 def _check_domain(domain: Any, name: str) -> None:
-    if not isinstance(domain, str) or not domain.strip() or " " in domain or domain != domain.strip():
+    if not isinstance(domain, str):
         raise ValueError(f"Invalid domain for service '{name}': {domain!r}")
     if domain.startswith("*"):
         raise ValueError(f"Wildcard domains are not supported in service '{name}': {domain!r}")
     if "/" in domain:  # Ловит и схему URL: в "https://" тоже есть слеш.
         raise ValueError(f"Domain must not contain a URL scheme, path or slash in service '{name}': {domain!r}")
+    try:
+        ascii_domain = domain.encode("idna").decode("ascii")
+    except UnicodeError as exc:
+        raise ValueError(f"Invalid domain for service '{name}': {domain!r}") from exc
+    if not HOSTNAME_RE.fullmatch(ascii_domain):
+        raise ValueError(f"Invalid domain for service '{name}': {domain!r}")
 
 
 def _parse_network(value: Any, name: str) -> IPv4Network:
     if not isinstance(value, str):
         raise ValueError(f"Invalid IP range for service '{name}': {value!r}")
     try:
-        return IPv4Network(value, strict=False)
+        net = IPv4Network(value, strict=False)
     except ValueError as exc:
         raise ValueError(f"Invalid IP range for service '{name}': {value!r}") from exc
+    # Опечатка в маске (/1 вместо /16) пустила бы пол-интернета мимо VPN. Multicast 224.0.0.0/4 безопасен.
+    if net.prefixlen < 8 and not net.is_multicast:
+        raise ValueError(f"IP range wider than /8 for service '{name}': {value!r}")
+    return net
 
 
 def _check_asns(asns: list[Any], where: str) -> None:
@@ -120,8 +135,8 @@ def _parse_dns(raw: Any) -> DnsConfig:
 
     nameservers = _parse_nameservers(raw.get("nameservers", DEFAULT_NAMESERVERS))
     timeout = raw.get("timeout", DEFAULT_DNS_TIMEOUT)
-    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
-        raise ValueError("'dns.timeout' must be a positive number")
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not 0 < timeout < math.inf:
+        raise ValueError("'dns.timeout' must be a positive finite number")
     max_workers = raw.get("max_workers", DEFAULT_DNS_MAX_WORKERS)
     if not _is_positive_int(max_workers):
         raise ValueError("'dns.max_workers' must be a positive integer")
@@ -161,6 +176,9 @@ def load_raw_config(path: str | Path = "config.yaml") -> dict[str, Any]:
             return yaml.safe_load(f) or {}
     except FileNotFoundError:
         logger.critical("Config file '%s' not found.", str_path)
+        sys.exit(1)
+    except (OSError, UnicodeDecodeError) as e:
+        logger.critical("Failed to read config file '%s': %s", str_path, e)
         sys.exit(1)
     except yaml.YAMLError as e:
         logger.critical("Failed to parse YAML in '%s': %s", str_path, e)

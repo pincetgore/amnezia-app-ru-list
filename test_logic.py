@@ -68,8 +68,17 @@ def test_aggregate_cidrs_ignores_default_route():
         {"services": [{"name": "Service", "domains": ["https://example.com"]}]},  # Схема URL
         {"services": [{"name": "Service", "domains": ["example.com/"]}]},  # Слеш на конце
         {"services": [{"name": "Service", "domains": ["example.com/path"]}]},  # Путь
+        {"services": [{"name": "Service", "domains": ["exam\tple.com"]}]},  # Таб внутри
+        {"services": [{"name": "Service", "domains": ["example.com:443"]}]},  # Порт
+        {"services": [{"name": "Service", "domains": ["example..com"]}]},  # Пустая метка
+        {"services": [{"name": "Service", "domains": ["example"]}]},  # Нет зоны
+        {"services": [{"name": "Service", "domains": ["д" * 64 + ".рф"]}]},  # Не переводится в punycode
+        {"services": [{"name": "Service", "ip_ranges": ["77.88.8.8/1"]}]},  # Опечатка в маске: пол-интернета
+        {"services": [{"name": "Service", "ip_ranges": ["8.0.0.0/7"]}]},  # Шире /8
         {"services": [], "dns": {"nameservers": []}},
         {"services": [], "dns": {"timeout": 0}},
+        {"services": [], "dns": {"timeout": float("nan")}},
+        {"services": [], "dns": {"timeout": float("inf")}},
         {"services": [], "dns": {"max_workers": 2.5}},
         {"services": [], "dns": {"exclude_asn": 13335}},
         {"services": [], "dns": {"exclude_asn": ["13335"]}},
@@ -94,6 +103,16 @@ def test_parse_config_accepts_smallest_values_and_clears_host_bits():
     assert config.dns.max_workers == 1
 
 
+def test_parse_config_accepts_slash8_multicast_and_idn():
+    """/8 — самая широкая маска; шире допускается только multicast. Кириллица и дефисы в доменах законны."""
+    ip_ranges = ["10.0.0.0/8", "224.0.0.0/4"]
+    domains = ["пример.рф", "xn--e1afmkfd.xn--p1ai", "my-app_1.Example.com"]
+    config = parse_config({"services": [{"name": "S", "domains": domains, "ip_ranges": ip_ranges}]})
+
+    assert config.services[0].ip_ranges == [IPv4Network(r) for r in ip_ranges]
+    assert config.services[0].domains == domains
+
+
 @pytest.mark.parametrize(
     "content",
     [None, "services: [unclosed", "services:\n  - name: S\n    domain: [a.ru]\n"],
@@ -109,6 +128,17 @@ def test_load_config_exits_with_code_1_on_bad_file(tmp_path: Path, content):
         load_config(path)
 
     assert exc_info.value.code == 1
+
+
+def test_load_config_exits_with_code_1_on_unreadable_file(tmp_path: Path):
+    """Файл не в UTF-8 и папка вместо файла дают понятную ошибку, а не traceback."""
+    cp1251 = tmp_path / "cp1251.yaml"
+    cp1251.write_bytes("services: [{name: Банк, domains: [a.ru]}]".encode("cp1251"))
+
+    for path in (cp1251, tmp_path):
+        with pytest.raises(SystemExit) as exc_info:
+            load_config(path)
+        assert exc_info.value.code == 1
 
 
 # По 10 ASN и доменов: один сбой — ровно 10%, это ещё предупреждение, а не остановка.
@@ -177,10 +207,15 @@ def test_mass_failure_keeps_previous_output(tmp_path: Path, monkeypatch, failing
     assert output_path.read_text(encoding="utf-8") == "previous good list"
 
 
-def test_config_with_only_default_route_exits_without_writing(tmp_path: Path, monkeypatch):
-    """0.0.0.0/0 отбрасывается при агрегации; пустой список не пишется, запуск падает с кодом 1."""
+@pytest.mark.parametrize(
+    "config",
+    ["services: []\n", "services:\n  - name: S\n    ip_ranges: [0.0.0.0/0]\n"],
+    ids=["no-services", "default-route"],
+)
+def test_config_without_usable_networks_exits_without_writing(tmp_path: Path, monkeypatch, config):
+    """Пустой список не пишется, 0.0.0.0/0 отклоняется при чтении конфига; запуск падает с кодом 1."""
     with pytest.raises(SystemExit) as exc_info:
-        _run_cli(tmp_path, monkeypatch, set(), set(), config="services:\n  - name: S\n    ip_ranges: [0.0.0.0/0]\n")
+        _run_cli(tmp_path, monkeypatch, set(), set(), config=config)
 
     assert exc_info.value.code == 1
     assert not (tmp_path / "ip-list.json").exists()
