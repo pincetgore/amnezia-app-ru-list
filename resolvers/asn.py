@@ -25,6 +25,10 @@ HE_BGP_URL = "https://bgp.he.net/AS{asn}#_prefixes4"
 # CIDR как текст HTML-элемента (<td>1.2.3.0/24</td>), а не внутри href="/net/1.2.3.0/24"
 CIDR_TEXT_RE = re.compile(r">\s*(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\s*<")
 
+# После стольких сбоев RIPE подряд идём сразу на bgp.he.net: зависший RIPE держит поток ~2 минуты на каждый ASN.
+# Больше числа потоков (4), чтобы один короткий сбой, задевший все потоки, не отключал RIPE до конца запуска.
+MAX_RIPE_FAILURES = 5
+
 # Временная метка последнего запроса к API (используется для ограничения скорости)
 _last_request_time = 0.0
 _rate_limit_lock = threading.Lock()
@@ -133,6 +137,7 @@ class ASNResolver:
         self.session = session if session is not None else _session
         self.default_timeout = default_timeout
         self.rate_limit_interval = rate_limit_interval
+        self._ripe_failures = 0
 
     def get_prefixes_ripe(self, asn: int) -> list[IPv4Network] | None:
         """Получает анонсированные IPv4-префиксы из RIPE NCC Stat API (None — сбой, нужен fallback)."""
@@ -179,10 +184,15 @@ class ASNResolver:
 
     def resolve(self, asn: int) -> list[IPv4Network]:
         """Получает все IPv4-префиксы для ASN (сначала RIPE, при его сбое — bgp.he.net)."""
-        prefixes = self.get_prefixes_ripe(asn)
-        # Пустой ответ RIPE — ASN ничего не анонсирует; bgp.he.net тогда отдаёт устаревшие префиксы
-        if prefixes is not None:
-            return prefixes
+        if self._ripe_failures < MAX_RIPE_FAILURES:
+            prefixes = self.get_prefixes_ripe(asn)
+            # Пустой ответ RIPE — ASN ничего не анонсирует; bgp.he.net тогда отдаёт устаревшие префиксы
+            if prefixes is not None:
+                self._ripe_failures = 0
+                return prefixes
+            self._ripe_failures += 1
+            if self._ripe_failures == MAX_RIPE_FAILURES:
+                logger.warning("RIPE API failed %d times in a row, using only bgp.he.net", MAX_RIPE_FAILURES)
 
         logger.info("Falling back to bgp.he.net for AS%s", asn)
         return self.get_prefixes_he(asn)
