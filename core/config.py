@@ -29,7 +29,23 @@ ALLOWED_DNS_KEYS: frozenset[str] = frozenset({"nameservers", "timeout", "max_wor
 ALLOWED_SERVICE_KEYS: frozenset[str] = frozenset({"name", "asn", "domains", "ip_ranges"})
 
 # Имя в punycode: минимум две метки через точку, без портов, пробелов и пустых меток.
-HOSTNAME_RE = re.compile(r"(?:[a-z0-9_-]{1,63}\.)+[a-z0-9-]{2,63}", re.IGNORECASE)
+# Зона начинается с буквы: IP-адресу место в ip_ranges, в DNS он не найдётся.
+HOSTNAME_RE = re.compile(r"(?:[a-z0-9_-]{1,63}\.)+[a-z][a-z0-9-]{1,62}", re.IGNORECASE)
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader, для которого повторный ключ — ошибка: обычный молча оставляет последнее значение."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        seen: set[tuple[str, str]] = set()
+        for key_node, _ in node.value:
+            key = (key_node.tag, str(key_node.value))
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"repeated key {key_node.value!r}", key_node.start_mark
+                )
+            seen.add(key)
+        return super().construct_mapping(node, deep)
 
 
 def _is_positive_int(value: Any) -> bool:
@@ -66,9 +82,10 @@ def _parse_network(value: Any, name: str) -> IPv4Network:
     if not isinstance(value, str):
         raise ValueError(f"Invalid IP range for service '{name}': {value!r}")
     try:
-        net = IPv4Network(value, strict=False)
+        # strict: биты хоста (77.88.55.66/8) — почти всегда опечатка в маске.
+        net = IPv4Network(value)
     except ValueError as exc:
-        raise ValueError(f"Invalid IP range for service '{name}': {value!r}") from exc
+        raise ValueError(f"Invalid IP range for service '{name}': {exc}") from exc
     # Опечатка в маске (/1 вместо /16) пустила бы пол-интернета мимо VPN. Multicast 224.0.0.0/4 безопасен.
     if net.prefixlen < 8 and not net.is_multicast:
         raise ValueError(f"IP range wider than /8 for service '{name}': {value!r}")
@@ -90,7 +107,7 @@ def _service_name(index: int, raw: Any) -> str:
         raise ValueError(f"Service at index {index} must have a non-empty string 'name'")
     extra_keys = set(raw) - ALLOWED_SERVICE_KEYS
     if extra_keys:
-        raise ValueError(f"Service '{name}' has unknown fields: {sorted(extra_keys)}")
+        raise ValueError(f"Service '{name}' has unknown fields: {sorted(map(str, extra_keys))}")
     return name
 
 
@@ -131,7 +148,7 @@ def _parse_dns(raw: Any) -> DnsConfig:
         raise ValueError("'dns' must be a mapping")
     extra_keys = set(raw) - ALLOWED_DNS_KEYS
     if extra_keys:
-        raise ValueError(f"'dns' has unknown fields: {sorted(extra_keys)}")
+        raise ValueError(f"'dns' has unknown fields: {sorted(map(str, extra_keys))}")
 
     nameservers = _parse_nameservers(raw.get("nameservers", DEFAULT_NAMESERVERS))
     timeout = raw.get("timeout", DEFAULT_DNS_TIMEOUT)
@@ -158,7 +175,7 @@ def parse_config(config: Any) -> AppConfig:
         raise ValueError("Config root must be a mapping")
     extra_keys = set(config) - ALLOWED_ROOT_KEYS
     if extra_keys:
-        raise ValueError(f"Config root has unknown fields: {sorted(extra_keys)}")
+        raise ValueError(f"Config root has unknown fields: {sorted(map(str, extra_keys))}")
     services = config.get("services")
     if not isinstance(services, list):
         raise ValueError("'services' must be a list")
@@ -173,7 +190,7 @@ def load_raw_config(path: str | Path = "config.yaml") -> dict[str, Any]:
     str_path = str(path)
     try:
         with open(str_path, encoding="utf-8") as f:
-            return yaml.safe_load(f) or {}
+            return yaml.load(f, Loader=_UniqueKeyLoader) or {}
     except FileNotFoundError:
         logger.critical("Config file '%s' not found.", str_path)
         sys.exit(1)

@@ -75,6 +75,11 @@ def test_aggregate_cidrs_ignores_default_route():
         {"services": [{"name": "Service", "domains": ["д" * 64 + ".рф"]}]},  # Не переводится в punycode
         {"services": [{"name": "Service", "ip_ranges": ["77.88.8.8/1"]}]},  # Опечатка в маске: пол-интернета
         {"services": [{"name": "Service", "ip_ranges": ["8.0.0.0/7"]}]},  # Шире /8
+        {"services": [{"name": "Service", "ip_ranges": ["77.88.55.66/8"]}]},  # Биты хоста: опечатка в маске
+        {"services": [{"name": "Service", "domains": ["93.184.216.34"]}]},  # IP вместо домена
+        {"services": [{"name": "Service", "domains": ["example.com"], 1: 2, "a": 3}]},  # Ключи разных типов
+        {"services": [], "dns": {1: 2, "a": 3}},
+        {"services": [], 1: 2, "a": 3},
         {"services": [], "dns": {"nameservers": []}},
         {"services": [], "dns": {"timeout": 0}},
         {"services": [], "dns": {"timeout": float("nan")}},
@@ -92,14 +97,14 @@ def test_parse_config_rejects_invalid_values(config):
         parse_config(config)
 
 
-def test_parse_config_accepts_smallest_values_and_clears_host_bits():
-    """Единица — допустимые ASN и max_workers; ip_range с битами хоста приводится к сети."""
+def test_parse_config_accepts_smallest_values():
+    """Единица — допустимые ASN и max_workers; ip_range без маски — это один адрес."""
     config = parse_config(
-        {"services": [{"name": "S", "asn": [1], "ip_ranges": ["10.0.0.1/24"]}], "dns": {"max_workers": 1}}
+        {"services": [{"name": "S", "asn": [1], "ip_ranges": ["10.0.0.1"]}], "dns": {"max_workers": 1}}
     )
 
     assert config.services[0].asn == [1]
-    assert config.services[0].ip_ranges == [IPv4Network("10.0.0.0/24")]
+    assert config.services[0].ip_ranges == [IPv4Network("10.0.0.1/32")]
     assert config.dns.max_workers == 1
 
 
@@ -115,8 +120,14 @@ def test_parse_config_accepts_slash8_multicast_and_idn():
 
 @pytest.mark.parametrize(
     "content",
-    [None, "services: [unclosed", "services:\n  - name: S\n    domain: [a.ru]\n"],
-    ids=["missing-file", "broken-yaml", "invalid-config"],
+    [
+        None,
+        "services: [unclosed",
+        "services:\n  - name: S\n    domain: [a.ru]\n",
+        "services:\n  - name: S\n    domains: [a.ru]\n    domains: [b.ru]\n",
+        "services: []\ndns:\n  exclude_asn: [13335]\n  exclude_asn: [54113]\n",
+    ],
+    ids=["missing-file", "broken-yaml", "invalid-config", "repeated-domains", "repeated-exclude-asn"],
 )
 def test_load_config_exits_with_code_1_on_bad_file(tmp_path: Path, content):
     """Плохой файл конфигурации останавливает запуск с кодом 1 до сетевых запросов."""
@@ -272,8 +283,7 @@ def test_write_output_keeps_previous_file_when_nothing_to_write(tmp_path: Path):
 
 def test_config_yaml_is_valid():
     """Рабочий config.yaml проходит ту же валидацию, что и при запуске."""
-    with open(CONFIG_PATH, encoding="utf-8") as f:
-        parse_config(yaml.safe_load(f))
+    load_config(CONFIG_PATH)
 
 
 @pytest.mark.parametrize("field_name", ["domains", "asn", "ip_ranges"])
