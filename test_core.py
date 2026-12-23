@@ -2,6 +2,7 @@
 
 import io
 import threading
+import time
 from ipaddress import IPv4Network
 from unittest.mock import MagicMock
 
@@ -268,6 +269,26 @@ class TestCorePipeline:
 
         with pytest.raises(RuntimeError, match="AS13335"):
             pipeline.run(config)
+
+    def test_pipeline_cancels_waiting_lookups_when_excluded_asn_fails(self):
+        """Остановка из-за exclude_asn не ждёт ASN, которые ещё стоят в очереди."""
+        calls = []
+
+        def asn_resolve(asn):
+            calls.append(asn)
+            if asn != 13335:
+                time.sleep(0.02)
+            return []
+
+        config = AppConfig(
+            services=[ServiceConfig(name="A", asn=list(range(1, 101)), domains=["a.ru"])],
+            dns=DnsConfig(exclude_asn=[13335]),
+        )
+
+        with pytest.raises(RuntimeError, match="AS13335"):
+            ListBuilderPipeline(asn_resolve=asn_resolve, dns_resolve=_dns_stub({})).run(config)
+
+        assert len(calls) < 50
 
     def test_pipeline_marks_all_domains_failed_when_dns_crashes(self):
         def crashing_dns(_domains):

@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   update:
+    # Ручной запуск из другой ветки заменил бы публичный релиз latest её конфигом.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -84,7 +86,8 @@ jobs:
           # а счётчик скачиваний обнуляется.
           if gh release view latest >/dev/null 2>&1; then
             echo "Deleting previous 'latest' release and tag..."
-            gh release delete latest --yes --cleanup-tag
+            # Релиз мог удалиться, а тег нет: останавливаться уже нельзя, иначе ссылки останутся с 404.
+            gh release delete latest --yes --cleanup-tag || echo "::warning::Release 'latest' was not fully deleted"
           fi
 
           # Повторы: релиз уже удалён, и сбой здесь оставил бы ссылки на файлы с 404 до следующего запуска.

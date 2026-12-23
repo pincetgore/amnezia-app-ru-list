@@ -8,6 +8,8 @@ Unit-тесты для resolvers (ASN и DNS) с использованием м
 - Корректность создания /32 сетей для IP адресов
 """
 
+import time
+from concurrent.futures import ThreadPoolExecutor
 from ipaddress import IPv4Network
 from types import SimpleNamespace
 from typing import cast
@@ -16,10 +18,12 @@ from unittest.mock import MagicMock, patch
 import dns.exception
 import dns.resolver
 import pytest
+import requests
+from requests.adapters import HTTPAdapter
 
 import resolvers.asn as asn_module
 from core.models import DEFAULT_NAMESERVERS
-from resolvers.asn import MAX_RIPE_FAILURES, ASNResolver, _rate_limit, is_valid_prefix, resolve_asn
+from resolvers.asn import RIPE_OUTAGE_SECONDS, ASNResolver, _rate_limit, is_valid_prefix, resolve_asn
 from resolvers.dns import ECS_CLIENT_SUBNET, DNSResolver, _resolve_single_domain
 
 
@@ -36,8 +40,8 @@ class _DummyRdata:
 @pytest.fixture(autouse=True)
 def mock_rate_limit():
     """Предотвращает искусственные задержки (sleep) во время тестирования."""
-    with patch("resolvers.asn._rate_limit", return_value=None):
-        yield
+    with patch("resolvers.asn._rate_limit", return_value=None) as mock:
+        yield mock
 
 
 def _resolver(response=None, error=None) -> ASNResolver:
@@ -102,9 +106,6 @@ class TestASNResolver:
 
     def test_get_prefixes_ripe_network_error(self):
         """Проверяет обработку сетевой ошибки - возвращает None для fallback."""
-        # Используем RequestException из requests, чтобы пройти через retry логику
-        import requests
-
         result = _resolver(error=requests.RequestException("Network error")).get_prefixes_ripe(12389)
 
         # После всех retry попыток должен вернуться None
@@ -192,8 +193,6 @@ class TestASNResolver:
 
     def test_get_prefixes_he_error(self):
         """Проверяет обработку ошибки при запросе к bgp.he.net."""
-        import requests
-
         result = _resolver(error=requests.RequestException("Network error")).get_prefixes_he(12389)
 
         assert result == []
@@ -236,34 +235,64 @@ class TestASNResolver:
             assert result == []
             mock_he_func.assert_not_called()
 
-    def test_resolve_stops_asking_ripe_after_repeated_failures(self):
-        """RIPE лежит: после MAX_RIPE_FAILURES сбоев подряд остальные ASN идут сразу на bgp.he.net."""
-        nets = [IPv4Network("4.5.6.0/24")]
+    @staticmethod
+    def _resolve_with_clock(monkeypatch, ripe_answers, seconds_per_request) -> tuple[int, int]:
+        """Резолвит по ASN на каждый ответ RIPE; возвращает число запросов к RIPE и к bgp.he.net."""
+        now = [0.0]
+        answers = iter(ripe_answers)
+
+        def ripe(_asn):
+            now[0] += seconds_per_request
+            return next(answers)
+
+        monkeypatch.setattr(asn_module, "time", SimpleNamespace(monotonic=lambda: now[0]))
         resolver = ASNResolver(session=MagicMock())
-
         with (
-            patch.object(resolver, "get_prefixes_ripe", return_value=None) as ripe,
-            patch.object(resolver, "get_prefixes_he", return_value=nets) as he,
+            patch.object(resolver, "get_prefixes_ripe", side_effect=ripe) as ripe_mock,
+            patch.object(resolver, "get_prefixes_he", return_value=[]) as he_mock,
         ):
-            results = [resolver.resolve(asn) for asn in range(1, MAX_RIPE_FAILURES + 4)]
-
-        assert ripe.call_count == MAX_RIPE_FAILURES
-        assert he.call_count == MAX_RIPE_FAILURES + 3
-        assert results == [nets] * (MAX_RIPE_FAILURES + 3)
-
-    def test_resolve_keeps_ripe_when_failures_are_not_consecutive(self):
-        """Успешный ответ RIPE сбрасывает счётчик, даже если ASN ничего не анонсирует."""
-        answers = ([None] * (MAX_RIPE_FAILURES - 1) + [[]]) * 2
-        resolver = ASNResolver(session=MagicMock())
-
-        with (
-            patch.object(resolver, "get_prefixes_ripe", side_effect=answers) as ripe,
-            patch.object(resolver, "get_prefixes_he", return_value=[]),
-        ):
-            for asn in range(1, len(answers) + 1):
+            for asn in range(1, len(ripe_answers) + 1):
                 resolver.resolve(asn)
+        return ripe_mock.call_count, he_mock.call_count
 
-        assert ripe.call_count == len(answers)
+    def test_resolve_stops_asking_ripe_after_long_outage(self, monkeypatch):
+        """RIPE лежит минуту (сбои на 20, 40, 60 и 80-й секунде): остальные ASN идут сразу на bgp.he.net."""
+        assert self._resolve_with_clock(monkeypatch, [None] * 7, RIPE_OUTAGE_SECONDS / 3) == (4, 7)
+
+    def test_resolve_returns_to_ripe_after_short_outage(self, monkeypatch):
+        """Много сбоев подряд за короткое время не отключают RIPE: после восстановления спрашиваем его."""
+        answers = [None] * 15 + [[]] * 5
+        assert self._resolve_with_clock(monkeypatch, answers, 3) == (20, 15)
+
+    def test_resolve_success_restarts_outage_timer(self, monkeypatch):
+        """Успешный ответ, даже пустой, обнуляет отсчёт: два коротких сбоя не складываются в один долгий."""
+        answers = ([None] * 3 + [[]]) * 2
+        assert self._resolve_with_clock(monkeypatch, answers, RIPE_OUTAGE_SECONDS * 0.4) == (8, 6)
+
+    def test_http_error_status_is_failure_even_with_valid_body(self):
+        """Ответ 4xx с похожим на правду телом — сбой источника, а не данные."""
+        response = MagicMock()
+        response.raise_for_status.side_effect = requests.HTTPError("403")
+        response.json.return_value = {"data": {"prefixes": [{"prefix": "1.2.3.0/24"}]}}
+        response.text = '<table id="table_prefixes4"><tr><td>1.2.3.0/24</td></tr></table>'
+
+        assert _resolver(response).get_prefixes_ripe(12389) is None
+        assert _resolver(response).get_prefixes_he(12389) == []
+
+    def test_every_source_is_rate_limited(self, mock_rate_limit):
+        resolver = _resolver(error=requests.RequestException("down"))
+        resolver.get_prefixes_ripe(1)
+        resolver.get_prefixes_he(1)
+
+        assert [call.args for call in mock_rate_limit.call_args_list] == [(0.25,), (1.0,)]
+
+    def test_shared_session_retries_https_with_bounded_wait(self):
+        """Повторы действуют для https, а Retry-After не может остановить поток на часы."""
+        retries = cast(HTTPAdapter, asn_module._session.get_adapter(asn_module.RIPE_API_URL)).max_retries
+
+        assert retries.total == 3
+        assert {429, 503} <= set(retries.status_forcelist)
+        assert retries.retry_after_max == 60
 
 
 class TestDNSResolver:
@@ -427,3 +456,13 @@ def test_rate_limit_waits_out_the_rest_of_the_interval(monkeypatch):
     _rate_limit(1.0)
 
     assert sleeps == [pytest.approx(0.7)]
+
+
+def test_rate_limit_spaces_out_parallel_threads(monkeypatch):
+    """Четыре потока стартуют по очереди, а не все разом после одной общей паузы."""
+    monkeypatch.setattr(asn_module, "_last_request_time", 0.0)
+    start = time.monotonic()
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        list(executor.map(_rate_limit, [0.05] * 4))
+
+    assert time.monotonic() - start >= 0.14

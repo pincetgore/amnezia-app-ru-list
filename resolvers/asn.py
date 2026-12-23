@@ -25,9 +25,10 @@ HE_BGP_URL = "https://bgp.he.net/AS{asn}#_prefixes4"
 # CIDR как текст HTML-элемента (<td>1.2.3.0/24</td>), а не внутри href="/net/1.2.3.0/24"
 CIDR_TEXT_RE = re.compile(r">\s*(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\s*<")
 
-# После стольких сбоев RIPE подряд идём сразу на bgp.he.net: зависший RIPE держит поток ~2 минуты на каждый ASN.
-# Больше числа потоков (4), чтобы один короткий сбой, задевший все потоки, не отключал RIPE до конца запуска.
-MAX_RIPE_FAILURES = 5
+# Если RIPE столько секунд отвечает только сбоями, идём сразу на bgp.he.net: зависший RIPE держит поток
+# ~2 минуты на каждый ASN. Считаем время, а не число сбоев: при коротком обрыве они копятся за секунды,
+# а bgp.he.net отдаёт и устаревшие префиксы.
+RIPE_OUTAGE_SECONDS = 60.0
 
 # Временная метка последнего запроса к API (используется для ограничения скорости)
 _last_request_time = 0.0
@@ -41,6 +42,8 @@ def _create_session_with_retries() -> requests.Session:
     с exponential backoff при:
     - 429 (Too Many Requests)
     - 500, 502, 503, 504 (Server errors)
+
+    Retry-After соблюдается, но не дольше минуты: по умолчанию urllib3 ждал бы до 6 часов.
     """
     session = requests.Session()
     session.headers.update(
@@ -60,6 +63,7 @@ def _create_session_with_retries() -> requests.Session:
         backoff_factor=0.5,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET"],
+        retry_after_max=60,
     )
 
     adapter = HTTPAdapter(max_retries=retry_strategy)
@@ -137,7 +141,9 @@ class ASNResolver:
         self.session = session if session is not None else _session
         self.default_timeout = default_timeout
         self.rate_limit_interval = rate_limit_interval
-        self._ripe_failures = 0
+        self._ripe_lock = threading.Lock()
+        self._ripe_failing_since: float | None = None
+        self._ripe_down = False
 
     def get_prefixes_ripe(self, asn: int) -> list[IPv4Network] | None:
         """Получает анонсированные IPv4-префиксы из RIPE NCC Stat API (None — сбой, нужен fallback)."""
@@ -182,17 +188,28 @@ class ASNResolver:
         logger.debug("bgp.he.net AS%s: found %d IPv4 prefixes", asn, len(prefixes))
         return prefixes
 
+    def _track_ripe(self, ok: bool) -> None:
+        """Отключает RIPE после RIPE_OUTAGE_SECONDS без единого успеха; любой успех включает его снова."""
+        with self._ripe_lock:
+            if ok:
+                self._ripe_failing_since = None
+                self._ripe_down = False
+                return
+            now = time.monotonic()
+            if self._ripe_failing_since is None:
+                self._ripe_failing_since = now
+            elif not self._ripe_down and now - self._ripe_failing_since >= RIPE_OUTAGE_SECONDS:
+                self._ripe_down = True
+                logger.warning("RIPE API has been failing for over %.0f s, using bgp.he.net", RIPE_OUTAGE_SECONDS)
+
     def resolve(self, asn: int) -> list[IPv4Network]:
         """Получает все IPv4-префиксы для ASN (сначала RIPE, при его сбое — bgp.he.net)."""
-        if self._ripe_failures < MAX_RIPE_FAILURES:
+        if not self._ripe_down:
             prefixes = self.get_prefixes_ripe(asn)
+            self._track_ripe(ok=prefixes is not None)
             # Пустой ответ RIPE — ASN ничего не анонсирует; bgp.he.net тогда отдаёт устаревшие префиксы
             if prefixes is not None:
-                self._ripe_failures = 0
                 return prefixes
-            self._ripe_failures += 1
-            if self._ripe_failures == MAX_RIPE_FAILURES:
-                logger.warning("RIPE API failed %d times in a row, using only bgp.he.net", MAX_RIPE_FAILURES)
 
         logger.info("Falling back to bgp.he.net for AS%s", asn)
         return self.get_prefixes_he(asn)
