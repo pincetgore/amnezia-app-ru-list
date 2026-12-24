@@ -1,7 +1,7 @@
 requests==2.34.2
 urllib3==2.8.0
 dnspython==2.9.2
-pyyaml==6.0.4
+pyyaml==6.0.5
 pytest==9.2.0
 ruff==0.17.8
 pyright==1.1.414
