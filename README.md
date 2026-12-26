@@ -115,7 +115,7 @@ Google DNS стоит первым, потому что учитывает по�
 
 | Сервис | IP-диапазоны | Домены |
 | ------ | ------ | ------ |
-| Apple (Push-уведомления APNs, iCloud и системные сервисы) | `17.249.0.0/16`, `17.252.0.0/16`, `17.253.0.0/16`, `17.57.144.0/22`, `17.188.128.0/18`, `17.188.20.0/23` | `courier.push.apple.com`, `identity.apple.com`, `icloud.com` и др. |
+| Apple (Push-уведомления APNs, iCloud и системные сервисы) | `17.0.0.0/8` | `courier.push.apple.com`, `identity.apple.com`, `icloud.com` и др. |
 | Google FCM и системные сервисы Android | — | `mtalk.google.com`, `fcm.googleapis.com`, `time.android.com` и др. |
 | Push-уведомления вендоров Android (Xiaomi, Huawei) | — | `ru-api.xmpush.global.xiaomi.com`, `push.hicloud.com`, `register.xmpush.xiaomi.com` и др. |
 
@@ -211,13 +211,13 @@ Google DNS стоит первым, потому что учитывает по�
 | Авито | AS201012 | `avito.com`, `avito.ru`, `avito.st`, `m.avito.ru` и др. |
 | СберМегаМаркет | — | `megamarket.ru`, `sbermegamarket.ru` |
 | Lamoda | AS57906 | `lamoda.ru` |
-| DNS Shop | AS57898 | `dns-shop.net`, `dns-shop.ru` |
-| М.Видео / Эльдорадо | AS52047 | `eldorado.ru`, `mvideo.ru` |
+| DNS Shop | AS57898 | `api.dns-shop.ru`, `dns-shop.net`, `dns-shop.ru` |
+| М.Видео / Эльдорадо | AS52047 | `eldorado.ru`, `mapi.eldorado.ru`, `mvideo.ru` |
 | Ситилинк | AS206904 | `citilink.ru` |
 | Леруа Мерлен | — | `lemanapro.ru` |
 | Золотое Яблоко | AS208629, AS210443 | `api.goldapple.ru`, `gacdn.ru`, `goldapple.ru`, `juicyscore.ru` и др. |
 | Детский мир | AS42661 | `catalog-cdn.detmir.st`, `detmir.ru`, `go.detmir.st`, `img.detmir.st` |
-| Hoff | — | `hoff.ru` |
+| Hoff | — | `api.hoff.ru`, `hoff.ru` |
 | Aliexpress | — | `aliexpress.ru`, `api.aliexpress.ru` |
 | ВсеИнструменты.ру | — | `vseinstrumenti.ru` |
 | Петрович | — | `petrovich.ru` |
@@ -233,7 +233,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Четыре Лапы | — | `4lapy.ru`, `api.4lapy.ru` |
 | Читай-город / Буквоед | — | `bookvoed.ru`, `chitai-gorod.ru` |
 | Лабиринт | AS60598 | `labirint.ru` |
-| Улыбка радуги | — | `r-ulybka.ru` |
+| Улыбка радуги | — | `bff.r-ulybka.ru`, `r-ulybka.ru`, `sso.r-ulybka.ru` |
 | Подружка | — | `podrygka.ru` |
 | Леонардо | — | `leonardo.ru` |
 
@@ -242,7 +242,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
 | Купер (бывш. СберМаркет) | — | `api.kuper.ru`, `kuper.ru` |
-| Самокат | — | `api.samokat.ru`, `cdn.samokat.ru`, `cm.samokat.ru`, `samokat.ru` |
+| Самокат | — | `api.samokat.ru`, `cdn.samokat.ru`, `cm.samokat.ru`, `samokat.ru` и др. |
 | СДЭК | AS42524, AS202250 и др. | `ad-cdek.ru`, `cdek.ru`, `cdek.shopping`, `lk.cdek.ru` |
 | Boxberry | — | `boxberry.ru` |
 | Деловые Линии | AS201800 | `dellin.ru` |
@@ -256,8 +256,8 @@ Google DNS стоит первым, потому что учитывает по�
 | Пятёрочка / X5 Group | AS215810, AS44704 | `5ka.ru`, `chizhik.club`, `chizhik.ru`, `myapelsin.ru` и др. |
 | Магнит | AS57319, AS60691 | `dostavka.magnit.ru`, `magnit.com`, `magnit.ru` |
 | Лента | AS201394, AS49012 | `lenta.com`, `online.lenta.com` |
-| Metro Cash and Carry | AS34381, AS204474 | `api.metro-cc.ru`, `metro-cc.ru`, `online.metro-cc.ru` |
-| FixPrice | — | `fix-price.com`, `fix-price.ru` |
+| Metro Cash and Carry | AS34381, AS204474 | `api.metro-cc.ru`, `app.metro-cc.ru`, `metro-cc.ru`, `online.metro-cc.ru` и др. |
+| FixPrice | — | `api-gateway.fix-price.ru`, `fix-price.com`, `fix-price.ru` |
 | Дикси | AS202760 | `dixy.ru` |
 | ВкусВилл | AS213506 | `api-sd.vkusvill.ru`, `api.vkusvill.ru`, `cdn-mobile-backend.vkusvill.ru` и др. |
 | SPAR | — | `api.myspar.ru`, `myspar.ru` |
@@ -289,13 +289,13 @@ Google DNS стоит первым, потому что учитывает по�
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
 | Rutube | AS207353 | `pic.rutube.ru`, `rutube.ru`, `static.rutube.ru` |
-| IVI | AS57629 | `api.ivi.ru`, `images.ivi.ru`, `ivi.ru`, `ivi.tv` |
+| IVI | AS57629 | `api.ivi.ru`, `images.ivi.ru`, `ivi.ru`, `ivi.tv` и др. |
 | Okko | AS211609 | `api.okko.tv`, `okko.tv` |
 | KION | — | `kion.ru` |
 | Wink | — | `wink.ru` |
 | START | AS60283, AS213075 | `start.ru` |
 | Premier | — | `premier.one` |
-| Звук (Сбер) | — | `zvuk.com` |
+| Звук (Сбер) | — | `api.zvuk.com`, `zvuk.com` |
 | Матч ТВ | AS48061 | `matchpremier.ru`, `matchtv.ru` |
 | Смотрим / ВГТРК | AS25292 | `russia.tv`, `smotrim.ru`, `vgtrk.ru` |
 | Триколор Кино и ТВ | AS56846, AS209339 и др. | `kino.tricolor.ru`, `kino.tricolor.tv`, `tricolor.ru`, `tricolor.tv` |
@@ -313,8 +313,8 @@ Google DNS стоит первым, потому что учитывает по�
 | Коммерсантъ | AS41619 | `kommersant.ru` |
 | Ведомости | — | `vedomosti.ru` |
 | Рамблер (Lenta, Gazeta, Чемпионат) | AS24638, AS42481 и др. | `championat.com`, `gazeta.ru`, `lenta.ru`, `rambler.ru` |
-| Пикабу | — | `cs.pikabu.ru`, `pikabu.ru` |
-| ИД Комитет (VC.ru, DTF) | — | `cmtt.ru`, `dtf.ru`, `vc.ru` |
+| Пикабу | — | `api.pikabu.ru`, `cs.pikabu.ru`, `pikabu.ru` |
+| ИД Комитет (VC.ru, DTF) | — | `api.vc.ru`, `cmtt.ru`, `dtf.ru`, `vc.ru` |
 
 ### Билеты и афиша
 
@@ -376,7 +376,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Drom.ru | — | `auto.drom.ru`, `drom.ru` |
 | Автотека | — | `autoteka.ru` |
 | Автодор | AS20698 | `avtodor-tr.ru` |
-| Делимобиль | — | `api.delimobil.ru`, `delimobil.ru` |
+| Делимобиль | — | `api.delimobil.ru`, `delimobil.ru`, `my.delimobil.ru` |
 | Ситидрайв | — | `citydrive.ru` |
 | Drivee | — | `drivee.com`, `drivee.ru` |
 | Парковки России | — | `parking.mos.ru` |
@@ -469,7 +469,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Здравсити | — | `zdravcity.ru` |
 | Аптека 36.6 / Горздрав | — | `366.ru`, `gorzdrav.org` |
 | Ригла / Будь Здоров | AS50218, AS60553 | `budzdorov.ru`, `rigla.ru` |
-| Планета Здоровья | — | `planetazdorovo.ru` |
+| Планета Здоровья | — | `api.planetazdorovo.ru`, `planetazdorovo.ru` |
 | Гемотест | AS205567 | `gemotest.ru` |
 | Хеликс | AS212748 | `helix.ru` |
 | Медицинские лаборатории (KDL, Ситилаб) | AS210914 | `citilab.ru`, `kdl.ru` |
@@ -501,7 +501,7 @@ Google DNS стоит первым, потому что учитывает по�
 
 ### Облака, хостинги и репозитории
 
-| Сервис | ASN | Домены |
+| Сервис | ASN или подсеть | Домены |
 | ------ | ------ | ------ |
 | Selectel | — | `selectel.ru` |
 | REG.RU | — | `reg.ru` |
@@ -509,6 +509,8 @@ Google DNS стоит первым, потому что учитывает по�
 | Ngenix.net | AS34879, AS204878 | `ngenix.net` |
 | ServicePipe (Додо Пицца, Дринкит и др.) | AS201706 | — |
 | HLL (Ароматный мир и др.) | AS51115, AS197068 | — |
+| CDN EdgeCenter (Авито, Ozon, Lamoda, DNS, М.Видео и др.) | `95.181.182.0/24` | — |
+| CDN МегаФона (ВТБ, ПСБ, Совкомбанк, Спортмастер и др.) | `178.176.128.0/24` | — |
 | Gitverse | — | `gitverse.ru` |
 | GitFlic | — | `gitflic.ru` |
 | Beget | — | `beget.com`, `beget.ru` |

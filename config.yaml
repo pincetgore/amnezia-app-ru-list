@@ -56,13 +56,8 @@ services:
   - name: "Apple (Push-уведомления APNs, iCloud и системные сервисы)"
     asn: []
     ip_ranges:
-      - 17.249.0.0/16
-      - 17.252.0.0/16
-      - 17.57.144.0/22
-      - 17.188.128.0/18
-      - 17.188.20.0/23
-      # CDN Apple: домены обновлений и сертификатов отдают адреса отсюда или из Akamai/Fastly
-      - 17.253.0.0/16
+      # Вся сеть Apple одной записью: адреса доменов ниже меняются, а отдельные подсети занимали 19 маршрутов
+      - 17.0.0.0/8
     domains:
       - api-adservices.apple.com
       - apple.com
@@ -670,11 +665,13 @@ services:
       - api.megafon.ru
       - id.megafon.ru
       - lk.megafon.ru
+      - mapi.yota.ru
       - megafon.ru
       - megafonpro.ru
       - mgfn.ru
       - moscow.megafon.ru
       - scartel.ru
+      - sso.megafon.ru
       - yota.ru
       - yotagamer.ru
       - epdg.epc.mnc002.mcc250.pub.3gppnetwork.org  # Wi-Fi Calling
@@ -693,6 +690,7 @@ services:
   - name: "Теле2"
     asn: []
     domains:
+      - auth.t2.ru
       - b2c-digest.ru
       - login.t2.ru
       - my.tele2.ru
@@ -783,6 +781,7 @@ services:
     asn:
       - 57898
     domains:
+      - api.dns-shop.ru
       - dns-shop.net
       - dns-shop.ru
 
@@ -791,6 +790,7 @@ services:
       - 52047
     domains:
       - eldorado.ru
+      - mapi.eldorado.ru
       - mvideo.ru
 
   - name: "Ситилинк"
@@ -827,6 +827,7 @@ services:
   - name: "Hoff"
     asn: []
     domains:
+      - api.hoff.ru
       - hoff.ru
 
   - name: "Aliexpress"
@@ -920,7 +921,9 @@ services:
   - name: "Улыбка радуги"
     asn: []
     domains:
+      - bff.r-ulybka.ru
       - r-ulybka.ru
+      - sso.r-ulybka.ru
 
   - name: "Подружка"
     asn: []
@@ -947,6 +950,7 @@ services:
       - api.samokat.ru
       - cdn.samokat.ru
       - cm.samokat.ru
+      - images.samokat.ru
       - samokat.ru
 
   - name: "СДЭК"
@@ -1035,12 +1039,15 @@ services:
       - 204474
     domains:
       - api.metro-cc.ru
+      - app.metro-cc.ru
       - metro-cc.ru
       - online.metro-cc.ru
+      - sso.metro-cc.ru
 
   - name: "FixPrice"
     asn: []
     domains:
+      - api-gateway.fix-price.ru
       - fix-price.com
       - fix-price.ru
 
@@ -1209,6 +1216,7 @@ services:
       - 57629
     domains:
       - api.ivi.ru
+      - auth.ivi.ru
       - images.ivi.ru
       - ivi.ru
       - ivi.tv
@@ -1245,6 +1253,7 @@ services:
   - name: "Звук (Сбер)"
     asn: []
     domains:
+      - api.zvuk.com
       - zvuk.com
 
   - name: "Матч ТВ"
@@ -1340,12 +1349,14 @@ services:
   - name: "Пикабу"
     asn: []
     domains:
+      - api.pikabu.ru
       - cs.pikabu.ru
       - pikabu.ru
 
   - name: "ИД Комитет (VC.ru, DTF)"
     asn: []
     domains:
+      - api.vc.ru
       - cmtt.ru
       - dtf.ru
       - vc.ru
@@ -1723,6 +1734,7 @@ services:
     domains:
       - api.delimobil.ru
       - delimobil.ru
+      - my.delimobil.ru
 
   - name: "Ситидрайв"
     asn: []
@@ -1971,8 +1983,10 @@ services:
       - kontur.ru
       - online.saby.ru
       - online.sbis.ru
+      - api.saby.ru
       - saby.ru
       - sbis.ru
+      - sso.saby.ru
       - tensor.ru
 
   - name: "Кассы и ОФД (Эвотор, Платформа ОФД, Такском)"
@@ -2175,6 +2189,7 @@ services:
   - name: "Планета Здоровья"
     asn: []
     domains:
+      - api.planetazdorovo.ru
       - planetazdorovo.ru
 
   - name: "Гемотест"
@@ -2336,6 +2351,19 @@ services:
       - 51115
       - 197068
     domains: []
+
+  # Подсети CDN с картинками и файлами приложений: одна запись вместо отдельных адресов каждого сервиса
+  - name: "CDN EdgeCenter (Авито, Ozon, Lamoda, DNS, М.Видео и др.)"
+    asn: []
+    domains: []
+    ip_ranges:
+      - 95.181.182.0/24
+
+  - name: "CDN МегаФона (ВТБ, ПСБ, Совкомбанк, Спортмастер и др.)"
+    asn: []
+    domains: []
+    ip_ranges:
+      - 178.176.128.0/24
 
   - name: "Gitverse"
     asn: []
