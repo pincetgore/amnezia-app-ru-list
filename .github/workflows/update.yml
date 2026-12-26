@@ -71,7 +71,7 @@ jobs:
       - name: Recreate Release and Upload Artifacts
         run: |
           cat > release-notes.md <<'EOF'
-          Автоматически сгенерированный список IP-адресов и доменов российских сервисов.
+          Автоматически сгенерированный список IP-подсетей российских сервисов.
 
           📅 **Дата генерации:** ${{ env.CURRENT_DATETIME }}
           🏷️ **Тип запуска:** ${{ env.RELEASE_LABEL }}
