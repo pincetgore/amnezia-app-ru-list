@@ -444,11 +444,6 @@ services:
     domains:
       - blank.ru
 
-  - name: "Почта Банк"
-    asn: []
-    domains:
-      - pochtabank.ru
-
   - name: "Банк Санкт-Петербург"
     asn:
       - 24913

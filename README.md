@@ -159,7 +159,6 @@ Google DNS стоит первым, потому что учитывает по�
 | Точка Банк | — | `api.tochka.com`, `enter.tochka.com`, `tochka.com` |
 | Модульбанк | AS49729 | `modulbank.ru` |
 | Бланк Банк | — | `blank.ru` |
-| Почта Банк | — | `pochtabank.ru` |
 | Банк Санкт-Петербург | AS24913, AS39254 | `bspb.ru` |
 | Уралсиб | AS20872, AS21252 и др. | `uralsib.ru` |
 | Ак Барс Банк | AS201757 | `akbars.ru` |
