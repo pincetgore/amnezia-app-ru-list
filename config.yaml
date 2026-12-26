@@ -781,12 +781,16 @@ services:
     asn:
       - 208629
       - 210443
+    ip_ranges:
+      # api.juicyscore.ru (антифрод приложения): DNS отдаёт по одному адресу и меняет их чаще, чем выходит список
+      - 94.26.224.26/31
+      - 213.232.228.190/32
     domains:
       - api.goldapple.ru
       - gacdn.ru
       - goldapple.ru
       - juicyscore.ru
-      - api.juicyscore.ru  # антифрод приложения, отдельный адрес
+      - api.juicyscore.ru
       - pcdn.goldapple.ru
 
   - name: "Детский мир"
