@@ -394,7 +394,7 @@ Google DNS стоит первым, потому что учитывает по�
 | Nordwind Airlines | — | `nordwindairlines.ru` |
 | Авиакомпания «Россия» | AS59722 | `rossiya-airlines.com` |
 | Региональные авиакомпании (NordStar, Ямал, Аврора, Северсталь) | — | `flyaurora.ru`, `nordstar.ru`, `severstal-avia.ru`, `yamal.aero` |
-| Аэропорты (Внуково, Домодедово, Жуковский) | — | `dme.ru`, `vnukovo.ru`, `zia.aero` |
+| Аэропорты (Внуково, Домодедово, Жуковский) | AS48922 | `dme.ru`, `vnukovo.ru`, `zia.aero` |
 | Автозапчасти и автотовары (Exist, Автодок, Emex, ЕвроАвто, Колеса Даром) | AS204159 | `autodoc.ru`, `emex.ru`, `euroauto.ru`, `exist.ru`, `kolesa-darom.ru` |
 | Сети АЗС (Teboil, Нефтьмагистраль) | — | `neftm.ru`, `teboil.ru` |
 | Отели, бронирование и туры (Слетать.ру, Броневик) | — | `bronevik.com`, `sletat.ru` |
