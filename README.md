@@ -434,23 +434,6 @@ Google DNS стоит первым, потому что учитывает по�
 | ------ | ------ | ------ | ------ |
 | 2ГИС | AS197482 | `91.236.48.0/22`, `91.221.198.0/23` | `2gis.com`, `2gis.dev`, `2gis.ru`, `api.2gis.ru` и др. |
 
-### Образование и школы
-
-| Сервис | ASN | Домены |
-| ------ | ------ | ------ |
-| Яндекс Практикум | — | `practicum.yandex.ru` |
-| Skillbox | — | `skillbox.ru` |
-| GeekBrains | — | `gb.ru`, `geekbrains.ru` |
-| Нетология | — | `netology.ru` |
-| Skyeng | — | `skyeng.ru`, `student.skyeng.ru` |
-| МЭШ (Московская электронная школа) | — | `dnevnik.mos.ru`, `school.mos.ru`, `uchebnik.mos.ru` |
-| Государственные школьные платформы (РЭШ, Моя школа, Электронное образование РТ) | — | `edu.tatar.ru`, `myschool.edu.ru`, `resh.edu.ru` |
-| Дневник.ру | AS199866 | `dnevnik.ru` |
-| Сферум | — | `sferum.ru` |
-| Учи.ру | — | `uchi.ru` |
-| Фоксфорд | — | `foxford.ru` |
-| Научные библиотеки (eLibrary) | — | `elibrary.ru` |
-
 ### Медицина и здоровье
 
 | Сервис | ASN | Домены |
