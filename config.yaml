@@ -786,6 +786,7 @@ services:
       - gacdn.ru
       - goldapple.ru
       - juicyscore.ru
+      - api.juicyscore.ru  # антифрод приложения, отдельный адрес
       - pcdn.goldapple.ru
 
   - name: "Детский мир"
