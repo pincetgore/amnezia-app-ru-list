@@ -116,7 +116,6 @@ Google DNS стоит первым, потому что учитывает по�
 | Сервис | IP-диапазоны | Домены |
 | ------ | ------ | ------ |
 | Apple (Push-уведомления APNs, iCloud и системные сервисы) | `17.0.0.0/8` | `courier.push.apple.com`, `identity.apple.com`, `icloud.com` и др. |
-| Google FCM и системные сервисы Android | — | `mtalk.google.com`, `fcm.googleapis.com`, `time.android.com` и др. |
 | Push-уведомления вендоров Android (Xiaomi, Huawei) | — | `ru-api.xmpush.global.xiaomi.com`, `push.hicloud.com`, `register.xmpush.xiaomi.com` и др. |
 
 ### Бигтех и супераппы
@@ -346,14 +345,7 @@ Google DNS стоит первым, потому что учитывает по�
 | ФНП / Нотариат | AS198062 | `notariat.ru`, `reestr-dover.ru` |
 | ГИС ЖКХ и коммунальные услуги | AS62358, AS44048 | `dom.gosuslugi.ru`, `eirc.spb.ru`, `esplus.ru`, `kvartplata.ru` и др. |
 | Региональные Госуслуги (СПб, Татарстан) | AS203725 | `gu.spb.ru`, `uslugi.tatarstan.ru` |
-| ФТС (Таможенная служба) | — | `customs.gov.ru` |
 | МВД РФ | — | `mvd.ru` |
-| Федеральное казначейство | — | `budget.gov.ru`, `bus.gov.ru`, `roskazna.gov.ru` |
-| Федресурс и Банкротства (ЕФРСБ) | AS51309 | `bankrot.fedresurs.ru`, `fedresurs.ru` |
-| Электронные торговые площадки (Госзакупки) | AS59673, AS203203 | `roseltorg.ru`, `rts-tender.ru`, `sberbank-ast.ru`, `torgi.gov.ru` и др. |
-| Правовые справочные системы (Консультант / Гарант) | AS44014, AS8441 | `consultant.ru`, `garant.ru` |
-| Меркурий / ВетИС (Россельхознадзор) | AS60518 | `mercury.vetrf.ru`, `vetrf.ru` |
-| ЕГАИС | — | `egais.ru` |
 
 ### Транспорт, авто и каршеринг
 
@@ -416,7 +408,7 @@ Google DNS стоит первым, потому что учитывает по�
 | ПИК (Группа ПИК и ПИК.Комфорт) | AS201851 | `pik.ru` |
 | Девелопер Самолет | AS34639 | `samolet.ru` |
 
-### Работа, HR и бизнес (ЭДО)
+### Работа и HR
 
 | Сервис | ASN | Домены |
 | ------ | ------ | ------ |
@@ -425,8 +417,6 @@ Google DNS стоит первым, потому что учитывает по�
 | Работа.ру | — | `rabota.ru` |
 | Хабр | AS204671 | `career.habr.com`, `habr.com` |
 | Профи.ру | AS60580 | `profi.ru` |
-| ЭДО и Бизнес (Контур, СБИС, 1С) | AS49675, AS39864 и др. | `1c.ru`, `b2b-center.ru`, `cryptopro.ru`, `diadoc.ru` и др. |
-| Кассы и ОФД (Эвотор, Платформа ОФД, Такском) | AS206955, AS58097 | `evotor.ru`, `platformaofd.ru`, `taxcom.ru` |
 
 ### Карты и навигация
 
@@ -482,27 +472,15 @@ Google DNS стоит первым, потому что учитывает по�
 | MAX | `apptracer.ru`, `max.ru`, `mycdn.me` |
 | VK Play | `api.vkplay.ru`, `vkplay.ru` |
 
-### Облака, хостинги и репозитории
+### CDN и защита от DDoS
 
 | Сервис | ASN или подсеть | Домены |
 | ------ | ------ | ------ |
-| Selectel | — | `selectel.ru` |
-| REG.RU | — | `reg.ru` |
-| Timeweb | AS51789 | `timeweb.cloud` |
 | Ngenix.net | AS34879, AS204878 | `ngenix.net` |
 | ServicePipe (Додо Пицца, Дринкит и др.) | AS201706 | — |
 | HLL (Ароматный мир и др.) | AS51115, AS197068 | — |
 | CDN EdgeCenter (Авито, Ozon, Lamoda, DNS, М.Видео и др.) | `95.181.182.0/24` | — |
 | CDN МегаФона (ВТБ, ПСБ, Совкомбанк, Спортмастер и др.) | `178.176.128.0/24` | — |
-| Gitverse | — | `gitverse.ru` |
-| GitFlic | — | `gitflic.ru` |
-| Beget | — | `beget.com`, `beget.ru` |
-| FirstVDS / ISPsystem | — | `firstvds.ru`, `ispsystem.ru` |
-| SpaceWeb | — | `sweb.ru` |
-| RUVDS | — | `ruvds.com` |
-| Cloud.ru | — | `cloud.ru`, `console.cloud.ru` |
-| DDoS-Guard | — | `ddos-guard.net` |
-| Qrator Labs | — | `qrator.net` |
 
 ### Прочее
 

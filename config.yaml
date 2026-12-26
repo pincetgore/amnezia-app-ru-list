@@ -78,22 +78,6 @@ services:
       - swdownload.apple.com
       - wkms-public.apple.com
 
-  - name: "Google FCM и системные сервисы Android"
-    asn: []
-    domains:
-      - alt1-mtalk.google.com
-      - alt2-mtalk.google.com
-      - alt3-mtalk.google.com
-      - alt4-mtalk.google.com
-      - alt5-mtalk.google.com
-      - alt6-mtalk.google.com
-      - alt7-mtalk.google.com
-      - alt8-mtalk.google.com
-      - fcm.googleapis.com
-      - mtalk.google.com
-      - mtalk4.google.com
-      - time.android.com
-
   - name: "Push-уведомления вендоров Android (Xiaomi, Huawei)"
     asn: []
     domains:
@@ -1562,60 +1546,10 @@ services:
       - gu.spb.ru
       - uslugi.tatarstan.ru
 
-  - name: "ФТС (Таможенная служба)"
-    asn: []
-    domains:
-      - customs.gov.ru
-
   - name: "МВД РФ"
     asn: []
     domains:
       - mvd.ru
-
-  - name: "Федеральное казначейство"
-    asn: []
-    domains:
-      - budget.gov.ru
-      - bus.gov.ru
-      - roskazna.gov.ru
-
-  - name: "Федресурс и Банкротства (ЕФРСБ)"
-    asn:
-      - 51309
-    domains:
-      - bankrot.fedresurs.ru
-      - fedresurs.ru
-
-  - name: "Электронные торговые площадки (Госзакупки)"
-    asn:
-      - 59673
-      - 203203
-    domains:
-      - roseltorg.ru
-      - rts-tender.ru
-      - sberbank-ast.ru
-      - torgi.gov.ru
-      - zakupki.gov.ru
-
-  - name: "Правовые справочные системы (Консультант / Гарант)"
-    asn:
-      - 44014
-      - 8441
-    domains:
-      - consultant.ru
-      - garant.ru
-
-  - name: "Меркурий / ВетИС (Россельхознадзор)"
-    asn:
-      - 60518
-    domains:
-      - mercury.vetrf.ru
-      - vetrf.ru
-
-  - name: "ЕГАИС"
-    asn: []
-    domains:
-      - egais.ru
 
   # ============================================================
   # ТРАНСПОРТ, АВТО И КАРШЕРИНГ
@@ -1932,7 +1866,7 @@ services:
       - samolet.ru
 
   # ============================================================
-  # РАБОТА, HR И БИЗНЕС
+  # РАБОТА И HR
   # ============================================================
   - name: "HeadHunter"
     asn:
@@ -1966,37 +1900,6 @@ services:
       - 60580
     domains:
       - profi.ru
-
-  - name: "ЭДО и Бизнес (Контур, СБИС, 1С)"
-    asn:
-      - 49675
-      - 39864
-      - 61293
-      - 42024
-      - 41775
-      - 201268
-    domains:
-      - 1c.ru
-      - b2b-center.ru
-      - cryptopro.ru
-      - diadoc.ru
-      - kontur.ru
-      - online.saby.ru
-      - online.sbis.ru
-      - api.saby.ru
-      - saby.ru
-      - sbis.ru
-      - sso.saby.ru
-      - tensor.ru
-
-  - name: "Кассы и ОФД (Эвотор, Платформа ОФД, Такском)"
-    asn:
-      - 206955
-      - 58097
-    domains:
-      - evotor.ru
-      - platformaofd.ru
-      - taxcom.ru
 
   # ============================================================
   # КАРТЫ И НАВИГАЦИЯ
@@ -2245,24 +2148,8 @@ services:
       - vkplay.ru
 
   # ============================================================
-  # ОБЛАКА И ХОСТИНГИ
+  # CDN И ЗАЩИТА ОТ DDOS
   # ============================================================
-  - name: "Selectel"
-    asn: []
-    domains:
-      - selectel.ru
-
-  - name: "REG.RU"
-    asn: []
-    domains:
-      - reg.ru
-
-  - name: "Timeweb"
-    asn:
-      - 51789
-    domains:
-      - timeweb.cloud
-
   - name: "Ngenix.net"
     asn:
       - 34879
@@ -2294,54 +2181,6 @@ services:
     domains: []
     ip_ranges:
       - 178.176.128.0/24
-
-  - name: "Gitverse"
-    asn: []
-    domains:
-      - gitverse.ru
-
-  - name: "GitFlic"
-    asn: []
-    domains:
-      - gitflic.ru
-
-  - name: "Beget"
-    asn: []
-    domains:
-      - beget.com
-      - beget.ru
-
-  - name: "FirstVDS / ISPsystem"
-    asn: []
-    domains:
-      - firstvds.ru
-      - ispsystem.ru
-
-  - name: "SpaceWeb"
-    asn: []
-    domains:
-      - sweb.ru
-
-  - name: "RUVDS"
-    asn: []
-    domains:
-      - ruvds.com
-
-  - name: "Cloud.ru"
-    asn: []
-    domains:
-      - cloud.ru
-      - console.cloud.ru
-
-  - name: "DDoS-Guard"
-    asn: []
-    domains:
-      - ddos-guard.net
-
-  - name: "Qrator Labs"
-    asn: []
-    domains:
-      - qrator.net
 
   # ============================================================
   # ПРОЧЕЕ
