@@ -139,7 +139,7 @@ Google DNS стоит первым, потому что учитывает по�
 | ------ | ------ | ------ |
 | Сбербанк | AS35237, AS42974 и др. | `3dsec.sberbank.ru`, `online.sberbank.ru`, `sber-zvuk.com`, `sber.ru` и др. |
 | Т-Банк | AS205638, AS12686 и др. | `api.t-bank-app.ru`, `api.tinkoff.ru`, `as.t-bank-app.ru`, `cdn.t-bank-app.ru` и др. |
-| ВТБ | AS24823, AS39154 и др. | `invest.vtb.ru`, `online.vtb.ru`, `open.ru`, `vtb.ru` и др. |
+| ВТБ | AS24823, AS39154 и др. | `invest.vtb.ru`, `online.vtb.ru`, `vtb.ru`, `vtbconnect.ru` |
 | Альфа-Банк | AS15632, AS34838 | `alfa.me`, `alfabank.com`, `alfabank.ru`, `alfadirect.ru` и др. |
 | Газпромбанк | AS35022, AS48033 и др. | `gazprombank.ru`, `gpb.ru` |
 | Россельхозбанк | AS41615 | `online.rshb.ru`, `rshb.ru` |
@@ -147,7 +147,6 @@ Google DNS стоит первым, потому что учитывает по�
 | Совкомбанк | AS51136, AS197258 и др. | `halvacard.ru`, `sovcombank.ru` |
 | Райффайзен Банк | AS31174 | `online.raiffeisen.ru`, `raiffeisen.ru` |
 | Московский Кредитный Банк | AS39267, AS50464 и др. | `mkb.ru`, `online.mkb.ru` |
-| Росбанк | — | `rosbank.ru` |
 | Банк Россия | AS50640, AS196796 и др. | `abr.ru` |
 | ЮMoney | AS43247 | `yookassa.ru`, `yoomoney.ru` |
 | СБП / НСПК | AS21292, AS41185 и др. | `nspk.ru`, `qr.nspk.ru`, `sbp.nspk.ru`, `sub.nspk.ru` |

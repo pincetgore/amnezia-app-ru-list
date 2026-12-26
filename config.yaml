@@ -289,7 +289,6 @@ services:
     domains:
       - invest.vtb.ru
       - online.vtb.ru
-      - open.ru
       - vtb.ru
       - vtbconnect.ru
 
@@ -357,11 +356,6 @@ services:
     domains:
       - mkb.ru
       - online.mkb.ru
-
-  - name: "Росбанк"
-    asn: []
-    domains:
-      - rosbank.ru
 
   - name: "Банк Россия"
     asn:
