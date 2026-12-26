@@ -662,6 +662,7 @@ services:
       - mymts.ru
       - on-media.ru
       - payment.mts.ru
+      - epdg.epc.mnc001.mcc250.pub.3gppnetwork.org  # Wi-Fi Calling
 
   - name: "МегаФон"
     asn: []
@@ -676,6 +677,7 @@ services:
       - scartel.ru
       - yota.ru
       - yotagamer.ru
+      - epdg.epc.mnc002.mcc250.pub.3gppnetwork.org  # Wi-Fi Calling
 
   - name: "Билайн"
     asn: []
@@ -686,6 +688,7 @@ services:
       - lk.beeline.ru
       - my.beeline.ru
       - static.beeline.ru
+      - epdg.epc.mnc099.mcc250.pub.3gppnetwork.org  # Wi-Fi Calling
 
   - name: "Теле2"
     asn: []
@@ -695,6 +698,7 @@ services:
       - my.tele2.ru
       - t2.ru
       - tele2.ru
+      - epdg.epc.mnc020.mcc250.pub.3gppnetwork.org  # Wi-Fi Calling
 
   - name: "Ростелеком"
     asn: []
@@ -1393,6 +1397,8 @@ services:
       - 61280
       - 62422
       - 213853
+      - 57580   # МИД
+      - 199148  # Минздрав
     domains:
       - edu.gov.ru
       - mchs.gov.ru
@@ -1834,7 +1840,8 @@ services:
       - yamal.aero
 
   - name: "Аэропорты (Внуково, Домодедово, Жуковский)"
-    asn: []
+    asn:
+      - 48922  # Домодедово
     domains:
       - dme.ru
       - vnukovo.ru
